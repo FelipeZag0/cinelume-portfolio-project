@@ -1,0 +1,51 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: cinelume-db
+    environment:
+      POSTGRES_USER: cinelume
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: cinelume_dev
+    volumes:
+      - cinelume_postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5433"
+    networks:
+      - cinelume-net
+  
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cinelume-api
+    depends_on:
+      - postgres
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/cinelume_dev
+      - SPRING_DATASOURCE_USERNAME=cinelume
+      - SPRING_DATASOURCE_PASSWORD=password123
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - JWT_SECRET=minha-chave-secreta-super-longa-e-dificil-de-adivinhar-aqui
+      - TMDB_API_KEY=sua-chave-da-api-do-tmdb-aqui
+    ports:
+      - "8080:8080"
+    networks:
+      - cinelume-net
+  
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cinelume-ui
+    ports:
+      - "4200:80"
+    networks:
+      - cinelume-net
+  
+volumes:
+  cinelume_postgres_data:
+    driver: local
+
+networks:
+  cinelume-net:
+    driver: bridge
