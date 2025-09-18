@@ -23,6 +23,9 @@ jobs:
           distribution: 'temurin'
       
       - name: Build and Test with Maven
+        env:
+          JWT_SECRET: ${{ secrets.JWT_SECRET_TEST }}
+          JWT_EXPIRATION_MS: '86400000'
         run: mvn -B clean install
 
   build-frontend:
