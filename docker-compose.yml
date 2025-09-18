@@ -25,7 +25,7 @@ services:
       - SPRING_DATASOURCE_USERNAME=cinelume
       - SPRING_DATASOURCE_PASSWORD=password123
       - SPRING_JPA_HIBERNATE_DDL_AUTO=update
-      - JWT_SECRET=minha-chave-secreta-super-longa-e-dificil-de-adivinhar-aqui
+      - JWT_SECRET=sua-chave-secreta-super-longa-e-dificil-de-adivinhar-aqui
       - TMDB_API_KEY=sua-chave-da-api-do-tmdb-aqui
     ports:
       - "8080:8080"
