@@ -27,6 +27,7 @@ services:
       - SPRING_JPA_HIBERNATE_DDL_AUTO=update
       - JWT_SECRET=sua-chave-secreta-super-longa-e-dificil-de-adivinhar-aqui
       - TMDB_API_KEY=sua-chave-da-api-do-tmdb-aqui
+      - JWT_EXPIRATION_MS=86400000
     ports:
       - "8080:8080"
     networks:
