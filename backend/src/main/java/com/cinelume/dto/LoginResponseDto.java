@@ -1,0 +1,13 @@
+package com.cinelume.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+@AllArgsConstructor
+public class LoginResponseDto {
+    private String message;
+    // private String token;
+}
