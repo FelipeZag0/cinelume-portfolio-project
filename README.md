@@ -1,6 +1,6 @@
 # CineLume
 
-[cite_start]CineLume é uma aplicação web moderna para descoberta e organização de filmes, projetada para ajudar você a encontrar o filme perfeito para cada ocasião e manter suas listas de "para assistir" sempre organizadas. [cite: 867]
+CineLume é uma aplicação web moderna para descoberta e organização de filmes, projetada para ajudar você a encontrar o filme perfeito para cada ocasião e manter suas listas de "para assistir" sempre organizadas.
 
 Este projeto foi construído como um portfólio técnico, demonstrando uma stack moderna com Angular e Spring Boot, práticas de CI/CD, containerização com Docker e deploy automatizado.
 
@@ -8,12 +8,12 @@ Este projeto foi construído como um portfólio técnico, demonstrando uma stack
 
 ## Stack Tecnológica
 
-* [cite_start]**Frontend:** Angular 17, TypeScript [cite: 879]
-* [cite_start]**Backend:** Java 17, Spring Boot 3, Spring Security [cite: 880]
-* [cite_start]**Banco de Dados:** PostgreSQL [cite: 881]
-* [cite_start]**Infraestrutura:** Docker, Docker Compose [cite: 883]
-* [cite_start]**CI/CD:** GitHub Actions [cite: 884]
-* [cite_start]**API de Dados:** The Movie Database (TMDb) [cite: 882]
+* **Frontend:** Angular 17, TypeScript
+* **Backend:** Java 17, Spring Boot 3, Spring Security
+* **Banco de Dados:** PostgreSQL
+* **Infraestrutura:** Docker, Docker Compose
+* **CI/CD:** GitHub Actions
+* **API de Dados:** The Movie Database (TMDb)
 
 ---
 
@@ -21,8 +21,8 @@ Este projeto foi construído como um portfólio técnico, demonstrando uma stack
 
 ### Pré-requisitos
 
-* [cite_start][Docker e Docker Compose](https://www.docker.com/products/docker-desktop/) [cite: 886]
-* [cite_start]Conta e Chave de API do [The Movie Database (TMDb)](https://www.themoviedb.org/signup) [cite: 887]
+* [Docker e Docker Compose](https://www.docker.com/products/docker-desktop/)
+* Conta e Chave de API do [The Movie Database (TMDb)](https://www.themoviedb.org/signup)
 
 ### Passos
 
@@ -54,5 +54,5 @@ Este projeto foi construído como um portfólio técnico, demonstrando uma stack
     ```
 
 4.  **Acesse as aplicações:**
-    * [cite_start]**Frontend (Angular):** [http://localhost:4200](http://localhost:4200) [cite: 898]
-    * [cite_start]**Backend (Spring Boot):** [http://localhost:8080](http://localhost:8080) [cite: 899]
+    * **Frontend (Angular):** [http://localhost:4200](http://localhost:4200)
+    * **Backend (Spring Boot):** [http://localhost:8080](http://localhost:8080)
