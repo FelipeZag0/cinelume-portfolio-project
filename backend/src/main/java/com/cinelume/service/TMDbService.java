@@ -29,9 +29,10 @@ public class TMDbService {
         return restTemplate.getForObject(url, TMDbResponseDto.class);
     }
 
-    public TMDbResponseDto searchMovies(long movieId) {
-        String url = UriComponentsBuilder.fromHttpUrl(TMDB_API_BASE_URL + "/movie" + movieId)
+    public TMDbResponseDto searchMovies(String query) {
+        String url = UriComponentsBuilder.fromHttpUrl(TMDB_API_BASE_URL + "/search/movie")
                 .queryParam("api_key", tmdbApiKey)
+                .queryParam("query", query)
                 .queryParam("language", "pt-BR")
                 .toUriString();
         return restTemplate.getForObject(url, TMDbResponseDto.class);
