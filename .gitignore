@@ -52,3 +52,12 @@ yarn-debug.log
 *.launch
 .settings/
 .DS_Store
+
+# Docker
+docker-compose.yml
+docker-compose.*.yml
+.dockerignore
+
+# ENVIRONMENT FILES
+.env
+*.env

@@ -26,6 +26,7 @@ jobs:
         env:
           JWT_SECRET: ${{ secrets.JWT_SECRET_TEST }}
           JWT_EXPIRATION_MS: '86400000'
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: mvn -B clean install
 
   build-frontend:
