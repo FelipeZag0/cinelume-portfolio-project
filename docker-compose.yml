@@ -4,7 +4,7 @@ services:
     container_name: cinelume-db
     environment:
       POSTGRES_USER: cinelume
-      POSTGRES_PASSWORD: password123
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: cinelume_dev
     volumes:
       - cinelume_postgres_data:/var/lib/postgresql/data
@@ -23,10 +23,10 @@ services:
     environment:
       - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/cinelume_dev
       - SPRING_DATASOURCE_USERNAME=cinelume
-      - SPRING_DATASOURCE_PASSWORD=password123
+      - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD}
       - SPRING_JPA_HIBERNATE_DDL_AUTO=update
-      - JWT_SECRET=sua-chave-secreta-super-longa-e-dificil-de-adivinhar-aqui
-      - TMDB_API_KEY=sua-chave-da-api-do-tmdb-aqui
+      - JWT_SECRET=${JWT_SECRET}
+      - TMDB_API_KEY=${TMDB_API_KEY}
       - JWT_EXPIRATION_MS=86400000
     ports:
       - "8080:8080"
