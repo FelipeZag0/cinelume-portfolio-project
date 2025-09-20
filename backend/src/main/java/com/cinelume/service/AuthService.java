@@ -22,13 +22,13 @@ public class AuthService {
     }
 
     public void register(UserRegistrationDto registrationDto) {
-        if (userRepository.findByUsername(registrationDto.getUsername()).isPresent()) {
+        if (userRepository.findByUsername(registrationDto.username()).isPresent()) {
             throw new IllegalStateException("Esse usuário já existe");
         }
 
         User newUser = new User();
-        newUser.setUsername(registrationDto.getUsername());
-        newUser.setPasswordHash(passwordEncoder.encode(registrationDto.getPassword()));
+        newUser.setUsername(registrationDto.username());
+        newUser.setPasswordHash(passwordEncoder.encode(registrationDto.password()));
 
         userRepository.save(newUser);
     }

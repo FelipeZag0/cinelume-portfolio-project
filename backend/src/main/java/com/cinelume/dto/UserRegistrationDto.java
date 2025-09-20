@@ -1,11 +1,3 @@
 package com.cinelume.dto;
 
-import lombok.Getter;
-import lombok.Setter;
-
-@Getter
-@Setter
-public class UserRegistrationDto {
-    private String username;
-    private String password;
-}
+public record UserRegistrationDto(String username, String password) {}

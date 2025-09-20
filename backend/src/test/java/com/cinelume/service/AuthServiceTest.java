@@ -39,9 +39,7 @@ class AuthServiceTest {
 
     @BeforeEach
     void setUp() {
-        registrationDto = new UserRegistrationDto();
-        registrationDto.setUsername("testuser");
-        registrationDto.setPassword("password");
+        registrationDto = new UserRegistrationDto("testuser", "password");
 
         existingUser = new User();
         existingUser.setUsername("testuser");
@@ -52,7 +50,7 @@ class AuthServiceTest {
     @Test
     void register_shouldSaveUser_whenUsernameIsNew() {
         // Arrange
-        when(userRepository.findByUsername(registrationDto.getUsername())).thenReturn(Optional.empty());
+        when(userRepository.findByUsername(registrationDto.username())).thenReturn(Optional.empty());
         when(passwordEncoder.encode(any(String.class))).thenReturn("hashedPassword");
         when(userRepository.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
@@ -61,14 +59,14 @@ class AuthServiceTest {
 
         // Assert
         verify(userRepository, times(1)).save(any(User.class));
-        verify(passwordEncoder, times(1)).encode(registrationDto.getPassword());
+        verify(passwordEncoder, times(1)).encode(registrationDto.password());
     }
 
     // Teste para registro com nome de usuário já existente
     @Test
     void register_shouldThrowException_whenUsernameExists() {
         // Arrange
-        when(userRepository.findByUsername(registrationDto.getUsername())).thenReturn(Optional.of(existingUser));
+        when(userRepository.findByUsername(registrationDto.username())).thenReturn(Optional.of(existingUser));
 
         // Act & Assert
         assertThrows(IllegalStateException.class, () -> {
