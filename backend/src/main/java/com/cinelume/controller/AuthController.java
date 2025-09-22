@@ -4,6 +4,7 @@ import com.cinelume.dto.LoginRequestDto;
 import com.cinelume.dto.LoginResponseDto;
 import com.cinelume.dto.UserRegistrationDto;
 import com.cinelume.service.AuthService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -23,11 +24,11 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<String> registerUser(@RequestBody UserRegistrationDto registrationDto) {
+    public ResponseEntity<String> registerUser(@Valid @RequestBody UserRegistrationDto registrationDto) {
         try {
             authService.register(registrationDto);
             return ResponseEntity.status(HttpStatus.CREATED).body("Usuário registrado com sucesso!");
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalStateException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
