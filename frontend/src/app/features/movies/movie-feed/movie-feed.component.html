@@ -1,0 +1,15 @@
+<div>
+  <header>
+    <h1>Filmes Populares</h1>
+
+    <form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+      <input type="search" formControlName="query" placeholder="Buscar filmes...">
+      <button type="submit">Buscar</button>
+    </form>
+
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 20px;">
+    <app-movie-card *ngFor="let movie of popularMovies" [movie]="movie"></app-movie-card>
+  </div>
+</div>
