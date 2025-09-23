@@ -3,13 +3,16 @@
     <h1>Filmes Populares</h1>
 
     <form [formGroup]="searchForm" (ngSubmit)="onSearch()">
-      <input type="search" formControlName="query" placeholder="Buscar filmes...">
+      <input type="search" formControlName="query" placeholder="Buscar filmes..." />
       <button type="submit">Buscar</button>
     </form>
-
+    
   </header>
 
-  <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 20px;">
-    <app-movie-card *ngFor="let movie of popularMovies" [movie]="movie"></app-movie-card>
+  <div class="movie-grid" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 20px;">
+    <a *ngFor="let movie of popularMovies" [routerLink]="['/movies', movie.id]" style="text-decoration: none; color: inherit;">
+      <app-movie-card [movie]="movie"></app-movie-card>
+    </a>
   </div>
-</div>
+
+  </div>

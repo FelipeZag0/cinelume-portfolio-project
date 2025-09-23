@@ -1,0 +1,12 @@
+<div *ngIf="movieDetails$ | async as movie" class="movie-container">
+  <h1>{{ movie.title }} ({{ movie.release_date | date : 'yyyy' }})</h1>
+  <p>
+    <em>{{ movie.tagline }}</em>
+  </p>
+  <img
+    [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
+    alt="Pôster de {{ movie.title }}"
+  />
+  <h2>Sinopse</h2>
+  <p>{{ movie.overview }}</p>
+</div>

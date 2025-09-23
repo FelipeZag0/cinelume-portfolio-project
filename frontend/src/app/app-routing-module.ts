@@ -4,15 +4,21 @@ import { RouterModule, Routes } from '@angular/router';
 const routes: Routes = [
   {
     path: 'auth',
-    loadChildren: () => import('./features/auth/auth.module').then(m => m.AuthModule)
+    loadChildren: () => import('./features/auth/auth.module').then((m) => m.AuthModule),
   },
-  { path: '', 
-    loadChildren: () => import('./features/movies/movies.module').then(m => m.MoviesModule) 
-  }
+  {
+    path: 'movies',
+    loadChildren: () => import('./features/movies/movies.module').then((m) => m.MoviesModule),
+  },
+  {
+    path: '',
+    redirectTo: 'movies',
+    pathMatch: 'full',
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}
