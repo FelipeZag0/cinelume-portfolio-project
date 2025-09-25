@@ -11,6 +11,10 @@ const routes: Routes = [
     loadChildren: () => import('./features/movies/movies.module').then((m) => m.MoviesModule),
   },
   {
+    path: 'lists',
+    loadChildren: () => import('./features/user-lists/user-lists.module').then((m) => m.UserListsModule),
+  },
+  {
     path: '',
     redirectTo: 'movies',
     pathMatch: 'full',

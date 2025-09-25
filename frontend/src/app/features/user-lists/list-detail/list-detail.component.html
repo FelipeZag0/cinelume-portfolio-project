@@ -1,0 +1,23 @@
+<div *ngIf="listDetails; else loading">
+  <header style="display: flex; justify-content: space-between; align-items: center;">
+    <h1>{{ listDetails.name }}</h1>
+    <button (click)="deleteList()" style="background-color: #D9534F; color: white;">Excluir Lista</button>
+  </header>
+
+  <div *ngIf="listDetails.movies.length > 0; else empty">
+    <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+        <div *ngFor="let movie of listDetails.movies" style="border: 1px solid #ccc; padding: 8px;">
+           <p>Filme ID: {{ movie.tmdbId }}</p>
+           <button (click)="removeMovie(movie.tmdbId)">Remover</button>
+        </div>
+    </div>
+  </div>
+  <ng-template #empty>
+    <p>Esta lista está vazia. Adicione alguns filmes!</p>
+  </ng-template>
+
+</div>
+<ng-template #loading>
+  <p>Carregando detalhes da lista...</p>
+</ng-template>
+<a routerLink="/lists">Voltar para Minhas Listas</a>
