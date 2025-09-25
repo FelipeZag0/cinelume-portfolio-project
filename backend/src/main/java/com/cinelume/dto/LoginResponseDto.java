@@ -1,3 +1,3 @@
 package com.cinelume.dto;
 
-public record LoginResponseDto(String message/*, String token*/) {}
+public record LoginResponseDto(String accessToken) {}
