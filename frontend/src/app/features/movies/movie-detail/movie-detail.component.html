@@ -1,9 +1,0 @@
-<div *ngIf="movieDetails$ | async as movie" class="movie-container">
-  <h1>{{ movie.title }} ({{ movie.release_date | date : 'yyyy' }})</h1>
-
-  <p>{{ movie.overview }}</p>
-
-  <button (click)="addToList()" style="margin-top: 1rem; padding: 0.5rem 1rem;">
-    Adicionar à Lista
-  </button>
-</div>
