@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+  --black: #000000;
+  --white: #FFFFFF;
+  --gray-100: #F6F6F6;
+  --gray-500: #8A8A8A;
+  --gold: #C9A64D;
+  --silver: #C0C0C0;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--black);
+  color: var(--white);
+}

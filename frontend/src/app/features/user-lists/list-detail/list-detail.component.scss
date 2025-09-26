@@ -1,0 +1,65 @@
+.list-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+}
+
+.delete-button {
+    background-color: #D9534F;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.movies-in-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.temp-movie-item {
+    background: #1a1a1a;
+    padding: 1rem;
+    border-radius: 8px;
+
+    button {
+        margin-top: 0.5rem;
+    }
+}
+
+.movie-card-container {
+    position: relative;
+}
+
+.remove-movie-button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: rgba(217, 83, 79, 0.8);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+
+    &:before {
+        content: '×';
+        font-size: 24px;
+        line-height: 30px;
+    }
+}

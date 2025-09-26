@@ -1,0 +1,25 @@
+<div *ngIf="movieDetails$ | async as movie" class="movie-container">
+  <h1>{{ movie.title }} ({{ movie.release_date | date : 'yyyy' }})</h1>
+  <p>{{ movie.overview }}</p>
+
+  <button (click)="openAddToListModal()" class="action-button">
+    Adicionar à Lista
+  </button>
+</div>
+
+<div *ngIf="isModalOpen" class="modal-overlay" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <h2>Selecione uma Lista</h2>
+    <div *ngIf="userLists.length > 0; else noLists">
+      <ul>
+        <li *ngFor="let list of userLists" (click)="selectList(list.id)">
+          {{ list.name }}
+        </li>
+      </ul>
+    </div>
+    <ng-template #noLists>
+      <p>Você não possui listas. Crie uma na seção "Minhas Listas".</p>
+    </ng-template>
+    <button (click)="closeModal()" class="close-button">Fechar</button>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+<header class="top-nav">
+  <div class="logo" [routerLink]="['/']">
+    CineLume
+  </div>
+  <nav class="nav-links">
+    <a [routerLink]="['/']">Início</a>
+    <a [routerLink]="['/movies']">Filmes</a>
+    <a [routerLink]="['/lists']">Minhas Listas</a>
+  </nav>
+  <div class="user-actions">
+    <ng-container *ngIf="!isLoggedIn()">
+      <a [routerLink]="['/auth/login']">Login</a>
+      <a [routerLink]="['/auth/register']" class="cta">Registrar</a>
+    </ng-container>
+    <ng-container *ngIf="isLoggedIn()">
+      <button (click)="logout()" class="cta">Sair</button>
+    </ng-container>
+  </div>
+</header>
