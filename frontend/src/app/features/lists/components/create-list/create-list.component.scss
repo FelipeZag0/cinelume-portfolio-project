@@ -1,0 +1,187 @@
+    .create-list-container {
+      min-height: calc(100vh - 80px);
+      padding: var(--spacing-2xl) 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .create-list-content {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .form-title {
+      font-family: var(--font-primary);
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--text-primary);
+      margin: 0 0 var(--spacing-md) 0;
+    }
+
+    .form-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.125rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .create-form {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-2xl);
+      border: 1px solid var(--border-color);
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: var(--spacing-sm);
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 1rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: var(--spacing-md);
+      background-color: var(--bg-secondary);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px rgba(200, 161, 101, 0.1);
+    }
+
+    .form-group input.error {
+      border-color: var(--error-color);
+    }
+
+    .char-counter {
+      position: absolute;
+      right: var(--spacing-sm);
+      bottom: -24px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .error-banner {
+      background-color: rgba(229, 9, 20, 0.1);
+      border: 1px solid var(--error-color);
+      color: var(--error-color);
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--spacing-lg);
+      font-size: 0.875rem;
+    }
+
+    .success-banner {
+      background-color: rgba(70, 211, 105, 0.1);
+      border: 1px solid var(--success-color);
+      color: var(--success-color);
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--spacing-lg);
+      font-size: 0.875rem;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: var(--spacing-md);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .submit-btn,
+    .cancel-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      padding: var(--spacing-md) var(--spacing-xl);
+      font-size: 1rem;
+      font-weight: 600;
+      min-width: 140px;
+      justify-content: center;
+    }
+
+    .btn-icon {
+      font-size: 1.125rem;
+    }
+
+    .tips-section {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-xl);
+      border: 1px solid var(--border-color);
+    }
+
+    .tips-title {
+      font-family: var(--font-primary);
+      color: var(--text-primary);
+      margin: 0 0 var(--spacing-md) 0;
+      font-size: 1.25rem;
+    }
+
+    .tips-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .tips-list li {
+      color: var(--text-secondary);
+      padding: var(--spacing-sm) 0;
+      padding-left: var(--spacing-lg);
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .tips-list li::before {
+      content: '•';
+      color: var(--accent-gold);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    @media (max-width: 768px) {
+      .create-list-container {
+        padding: var(--spacing-lg) 0;
+      }
+
+      .create-form {
+        padding: var(--spacing-xl);
+      }
+
+      .form-actions {
+        flex-direction: column;
+      }
+
+      .submit-btn,
+      .cancel-btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+
+      .create-form,
+      .tips-section {
+        padding: var(--spacing-lg);
+      }
+    }

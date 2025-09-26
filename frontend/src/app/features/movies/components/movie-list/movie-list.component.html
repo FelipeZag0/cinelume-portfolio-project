@@ -1,0 +1,52 @@
+<div class="movie-list-container">
+  <div class="container">
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title fade-in">Descubra Filmes Incríveis</h1>
+        <p class="hero-subtitle fade-in">
+          Explore nossa coleção de filmes populares e encontre sua próxima
+          experiência cinematográfica
+        </p>
+        </div>
+    </section>
+
+    <section class="movies-section">
+      <div class="section-header">
+        <h2 class="section-title">Filmes Populares</h2>
+      </div>
+
+      @if (isLoading()) {
+      <app-loading-skeleton
+        type="movie-grid"
+        [count]="8"
+      ></app-loading-skeleton>
+      } @else if (errorMessage()) {
+      <div class="error-state">
+        <div class="error-icon">⚠️</div>
+        <h3>Ops! Algo deu errado</h3>
+        <p>{{ errorMessage() }}</p>
+        <button (click)="retryLoad()" class="btn btn-primary">
+          Tentar Novamente
+        </button>
+      </div>
+      } @else if (popularMovies().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">🎬</div>
+        <h3>Nenhum filme encontrado</h3>
+        <p>Não foi possível carregar os filmes populares no momento.</p>
+      </div>
+      } @else {
+      <div class="movies-grid stagger-animation">
+        @for (movie of popularMovies(); track movie.id) {
+        <app-movie-card
+          [movie]="movie"
+          class="movie-card-item"
+          appIntersectionObserver
+          (intersecting)="onMovieCardVisible($event, $index)"
+        ></app-movie-card>
+        }
+      </div>
+      }
+    </section>
+  </div>
+</div>

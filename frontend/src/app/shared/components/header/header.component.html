@@ -1,0 +1,45 @@
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">
+        <a routerLink="/movies" class="logo-link">
+          <div class="clapperboard">🎬</div>
+          <span class="logo-text">CineLume</span>
+        </a>
+      </div>
+
+      @if (isAuthenticated()) {
+      <!-- Enhanced desktop navigation with better responsive behavior -->
+      <nav class="nav hide-mobile">
+        <a routerLink="/movies" routerLinkActive="active" class="nav-link">
+          Filmes
+        </a>
+        <a routerLink="/lists" routerLinkActive="active" class="nav-link">
+          Minhas Listas
+        </a>
+      </nav>
+
+      <!-- Enhanced desktop user menu -->
+      <div class="user-menu hide-mobile">
+        <span class="username">{{ currentUser()?.username }}</span>
+        <button (click)="logout()" class="btn btn-ghost logout-btn">
+          Sair
+        </button>
+      </div>
+
+      <!-- Added mobile menu button -->
+      <button
+        (click)="openMobileMenu()"
+        class="mobile-menu-btn hide-desktop"
+        aria-label="Abrir menu"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      }
+    </div>
+  </div>
+</header>
+
+<app-mobile-menu #mobileMenu></app-mobile-menu>

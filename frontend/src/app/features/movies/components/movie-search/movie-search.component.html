@@ -1,0 +1,80 @@
+<div class="search-container">
+  <div class="container">
+    <div class="search-header">
+      <h1 class="search-title">Buscar Filmes</h1>
+      <div class="search-input-wrapper">
+        <input
+          type="text"
+          [(ngModel)]="searchQuery"
+          (input)="onSearchInput($event)"
+          placeholder="Digite o nome do filme..."
+          class="search-input"
+          #searchInput
+        />
+        <div class="search-icon">🔍</div>
+      </div>
+    </div>
+
+    @if (isLoading()) {
+    <div class="loading-section">
+      <div class="loading-spinner"></div>
+      <p>Buscando filmes...</p>
+    </div>
+    } @else if (errorMessage()) {
+    <div class="error-section">
+      <div class="error-icon">⚠️</div>
+      <h3>Erro na busca</h3>
+      <p>{{ errorMessage() }}</p>
+      <button (click)="retrySearch()" class="btn btn-primary">
+        Tentar Novamente
+      </button>
+    </div>
+    } @else if (searchQuery && movies().length === 0 && !isLoading()) {
+    <div class="empty-section">
+      <div class="empty-icon">🎬</div>
+      <h3>Nenhum filme encontrado</h3>
+      <p>Tente buscar com outros termos</p>
+    </div>
+    } @else if (movies().length > 0) {
+    <div class="results-section">
+      <div class="results-header">
+        <h2>Resultados da Busca</h2>
+        <p class="results-count">{{ totalResults() }} filmes encontrados</p>
+      </div>
+
+      <div class="movies-grid">
+        @for (movie of movies(); track movie.id) {
+        <app-movie-card
+          [movie]="movie"
+          class="movie-card-item"
+        ></app-movie-card>
+        }
+      </div>
+
+      @if (totalPages() > 1) {
+      <div class="pagination">
+        <button
+          (click)="previousPage()"
+          [disabled]="currentPage() === 1"
+          class="btn btn-secondary"
+        >
+          ← Anterior
+        </button>
+
+        <span class="page-info">
+          Página {{ currentPage() }} de {{ totalPages() }}
+        </span>
+
+        <button
+          (click)="nextPage()"
+          [disabled]="currentPage() === totalPages()"
+          class="btn btn-secondary"
+        >
+          Próxima →
+        </button>
+      </div>
+      }
+    </div>
+    }
+  </div>
+</div>

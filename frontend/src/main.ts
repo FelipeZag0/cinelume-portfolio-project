@@ -1,7 +1,11 @@
-import { platformBrowser } from '@angular/platform-browser';
-import { AppModule } from './app/app-module';
+import { bootstrapApplication } from "@angular/platform-browser"
+import { AppComponent } from "./app/app.component"
+import { provideRouter } from "@angular/router"
+import { provideHttpClient, withInterceptors } from "@angular/common/http"
+import { provideAnimations } from "@angular/platform-browser/animations"
+import { routes } from "./app/app.routes"
+import { authInterceptor } from "./app/core/interceptors/auth.interceptor"
 
-platformBrowser().bootstrapModule(AppModule, {
-  ngZoneEventCoalescing: true,
-})
-  .catch(err => console.error(err));
+bootstrapApplication(AppComponent, {
+  providers: [provideRouter(routes), provideHttpClient(withInterceptors([authInterceptor])), provideAnimations()],
+}).catch((err) => console.error(err))

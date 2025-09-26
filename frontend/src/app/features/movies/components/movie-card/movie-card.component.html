@@ -1,0 +1,30 @@
+<div class="movie-card" [routerLink]="['/movies', movie.id]">
+  <div class="movie-poster">
+    <img
+      [src]="getImageUrl(movie.poster_path)"
+      [alt]="movie.title"
+      class="poster-image"
+      loading="lazy"
+      (error)="onImageError($event)"
+    />
+    <div class="movie-overlay">
+      <div class="overlay-content">
+        <div class="rating" *ngIf="movie.vote_average">
+          ⭐ {{ movie.vote_average.toFixed(1) }}
+        </div>
+        <button class="play-button">
+          <span class="play-icon">▶</span>
+          Ver Detalhes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="movie-info">
+    <h3 class="movie-title">{{ movie.title }}</h3>
+    <p class="movie-year" *ngIf="movie.release_date">
+      {{ getYear(movie.release_date) }}
+    </p>
+    <p class="movie-overview">{{ getShortOverview(movie.overview) }}</p>
+  </div>
+</div>

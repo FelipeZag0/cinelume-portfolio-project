@@ -1,0 +1,58 @@
+<div
+  class="mobile-menu-overlay"
+  [class.active]="isOpen()"
+  (click)="close()"
+></div>
+
+<nav class="mobile-menu" [class.active]="isOpen()">
+  <div class="mobile-menu-header">
+    <div class="logo">
+      <div class="clapperboard">🎬</div>
+      <span class="logo-text">CineLume</span>
+    </div>
+    <button (click)="close()" class="close-btn">✕</button>
+  </div>
+
+  <div class="mobile-menu-content">
+    @if (isAuthenticated()) {
+    <div class="user-info">
+      <span class="username">{{ currentUser()?.username }}</span>
+    </div>
+
+    <div class="menu-links">
+      <a
+        routerLink="/movies"
+        routerLinkActive="active"
+        (click)="close()"
+        class="menu-link"
+      >
+        🎬 Filmes
+      </a>
+      <a
+        routerLink="/lists"
+        routerLinkActive="active"
+        (click)="close()"
+        class="menu-link"
+      >
+        📝 Minhas Listas
+      </a>
+      <a routerLink="/lists/create" (click)="close()" class="menu-link">
+        ➕ Nova Lista
+      </a>
+    </div>
+
+    <div class="menu-footer">
+      <button (click)="logout()" class="logout-btn">🚪 Sair</button>
+    </div>
+    } @else {
+    <div class="menu-links">
+      <a routerLink="/auth/login" (click)="close()" class="menu-link">
+        🔑 Entrar
+      </a>
+      <a routerLink="/auth/register" (click)="close()" class="menu-link">
+        📝 Cadastrar
+      </a>
+    </div>
+    }
+  </div>
+</nav>

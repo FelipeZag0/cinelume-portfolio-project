@@ -1,0 +1,101 @@
+<div class="auth-container">
+  <div class="auth-card fade-in">
+    <div class="auth-header">
+      <div class="logo">
+        <div class="clapperboard">🎬</div>
+        <h1>CineLume</h1>
+      </div>
+      <p class="subtitle">Crie sua conta</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="form-group">
+        <label for="username">Usuário</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          placeholder="Escolha um nome de usuário"
+          [class.error]="isFieldInvalid('username')"
+        />
+        @if (isFieldInvalid('username')) {
+        <div class="error-message">
+          @if (registerForm.get('username')?.errors?.['required']) { Usuário é
+          obrigatório } @if
+          (registerForm.get('username')?.errors?.['minlength']) { Usuário deve
+          ter pelo menos 3 caracteres } @if
+          (registerForm.get('username')?.errors?.['maxlength']) { Usuário deve
+          ter no máximo 50 caracteres }
+        </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Senha</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Crie uma senha segura"
+          [class.error]="isFieldInvalid('password')"
+        />
+        @if (isFieldInvalid('password')) {
+        <div class="error-message">
+          @if (registerForm.get('password')?.errors?.['required']) { Senha é
+          obrigatória } @if
+          (registerForm.get('password')?.errors?.['minlength']) { Senha deve ter
+          pelo menos 8 caracteres } @if
+          (registerForm.get('password')?.errors?.['maxlength']) { Senha deve ter
+          no máximo 80 caracteres }
+        </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirmar Senha</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          formControlName="confirmPassword"
+          placeholder="Confirme sua senha"
+          [class.error]="isFieldInvalid('confirmPassword')"
+        />
+        @if (isFieldInvalid('confirmPassword')) {
+        <div class="error-message">
+          @if (registerForm.get('confirmPassword')?.errors?.['required']) {
+          Confirmação de senha é obrigatória } @if
+          (registerForm.get('confirmPassword')?.errors?.['passwordMismatch']) {
+          As senhas não coincidem }
+        </div>
+        }
+      </div>
+
+      @if (errorMessage()) {
+      <div class="error-banner">
+        {{ errorMessage() }}
+      </div>
+      } @if (successMessage()) {
+      <div class="success-banner">
+        {{ successMessage() }}
+      </div>
+      }
+
+      <button
+        type="submit"
+        class="btn btn-primary auth-submit"
+        [disabled]="registerForm.invalid || isLoading()"
+      >
+        @if (isLoading()) {
+        <span class="loading-spinner"></span>
+        Criando conta... } @else { Criar Conta }
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <p>
+        Já tem uma conta?
+        <a routerLink="/auth/login" class="link">Faça login</a>
+      </p>
+    </div>
+  </div>
+</div>

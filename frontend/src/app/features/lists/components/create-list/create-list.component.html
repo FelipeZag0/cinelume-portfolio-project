@@ -1,0 +1,88 @@
+<div class="create-list-container">
+  <div class="container">
+    <div class="create-list-content">
+      <div class="form-header">
+        <h1 class="form-title fade-in">Nova Lista</h1>
+        <p class="form-subtitle fade-in">
+          Crie uma lista personalizada para organizar seus filmes
+        </p>
+      </div>
+
+      <form
+        [formGroup]="createListForm"
+        (ngSubmit)="onSubmit()"
+        class="create-form fade-in"
+      >
+        <div class="form-group">
+          <label for="name">Nome da Lista</label>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            placeholder="Ex: Filmes para Assistir, Favoritos, Clássicos..."
+            [class.error]="isFieldInvalid('name')"
+            maxlength="100"
+          />
+          @if (isFieldInvalid('name')) {
+          <div class="error-message">
+            @if (createListForm.get('name')?.errors?.['required']) { Nome da
+            lista é obrigatório } @if
+            (createListForm.get('name')?.errors?.['minlength']) { Nome deve ter
+            pelo menos 2 caracteres } @if
+            (createListForm.get('name')?.errors?.['maxlength']) { Nome deve ter
+            no máximo 100 caracteres }
+          </div>
+          }
+          <div class="char-counter">
+            {{ createListForm.get("name")?.value?.length || 0 }}/100
+          </div>
+        </div>
+
+        @if (errorMessage()) {
+        <div class="error-banner">
+          {{ errorMessage() }}
+        </div>
+        } @if (successMessage()) {
+        <div class="success-banner">
+          {{ successMessage() }}
+        </div>
+        }
+
+        <div class="form-actions">
+          <button
+            type="submit"
+            class="btn btn-primary submit-btn"
+            [disabled]="createListForm.invalid || isLoading()"
+          >
+            @if (isLoading()) {
+            <span class="loading-spinner"></span>
+            Criando... } @else {
+            <span class="btn-icon">➕</span>
+            Criar Lista }
+          </button>
+
+          <a routerLink="/lists" class="btn btn-secondary cancel-btn">
+            Cancelar
+          </a>
+        </div>
+      </form>
+
+      <!-- Tips Section -->
+      <div class="tips-section slide-up">
+        <h3 class="tips-title">💡 Dicas para sua lista</h3>
+        <ul class="tips-list">
+          <li>
+            Use nomes descritivos como "Filmes de Terror", "Comédias Românticas"
+          </li>
+          <li>Você pode criar quantas listas quiser</li>
+          <li>
+            Adicione filmes às suas listas diretamente da página de detalhes
+          </li>
+          <li>
+            Organize por gênero, década, ou qualquer critério que preferir
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

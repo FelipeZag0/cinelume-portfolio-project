@@ -1,0 +1,43 @@
+<div class="skeleton-container" [ngClass]="'skeleton-' + type">
+  @switch (type) { @case ('movie-card') {
+  <div class="skeleton-movie-card">
+    <div class="skeleton-poster"></div>
+    <div class="skeleton-content">
+      <div class="skeleton-title"></div>
+      <div class="skeleton-text"></div>
+      <div class="skeleton-text short"></div>
+    </div>
+  </div>
+  } @case ('movie-grid') {
+  <div class="skeleton-grid">
+    @for (item of getArray(count); track $index) {
+    <div class="skeleton-movie-card">
+      <div class="skeleton-poster"></div>
+      <div class="skeleton-content">
+        <div class="skeleton-title"></div>
+        <div class="skeleton-text"></div>
+      </div>
+    </div>
+    }
+  </div>
+  } @case ('list-card') {
+  <div class="skeleton-list-card">
+    <div class="skeleton-header"></div>
+    <div class="skeleton-content">
+      <div class="skeleton-title"></div>
+      <div class="skeleton-text"></div>
+      <div class="skeleton-movies"></div>
+    </div>
+  </div>
+  } @case ('text') {
+  <div class="skeleton-text" [style.width]="width"></div>
+  } @case ('circle') {
+  <div class="skeleton-circle" [style.width]="size" [style.height]="size"></div>
+  } @default {
+  <div
+    class="skeleton-block"
+    [style.width]="width"
+    [style.height]="height"
+  ></div>
+  } }
+</div>
