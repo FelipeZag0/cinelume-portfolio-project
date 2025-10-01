@@ -1,11 +1,14 @@
 <div class="auth-container">
+  <div class="auth-header-top">
+    <div class="logo">
+      <div class="clapperboard"></div>
+      <span>CINE<span class="logo-lume">LUME</span></span>
+    </div>
+  </div>
+
   <div class="auth-card fade-in">
     <div class="auth-header">
-      <div class="logo">
-        <div class="clapperboard">🎬</div>
-        <h1>CineLume</h1>
-      </div>
-      <p class="subtitle">Crie sua conta</p>
+      <h1 class="login-title">Criar Conta</h1>
     </div>
 
     <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">

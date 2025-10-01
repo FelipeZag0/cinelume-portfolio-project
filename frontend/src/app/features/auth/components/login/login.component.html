@@ -1,11 +1,14 @@
 <div class="auth-container">
+  <div class="auth-header-top">
+    <div class="logo">
+      <div class="clapperboard"></div>
+      <span>CINE<span class="logo-lume">LUME</span></span>
+    </div>
+  </div>
+
   <div class="auth-card fade-in">
     <div class="auth-header">
-      <div class="logo">
-        <div class="clapperboard">🎬</div>
-        <h1>CineLume</h1>
-      </div>
-      <p class="subtitle">Entre na sua conta</p>
+      <h1 class="login-title">Iniciar Sessão</h1>
     </div>
 
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
@@ -15,7 +18,7 @@
           id="username"
           type="text"
           formControlName="username"
-          placeholder="Digite seu usuário"
+          placeholder="Entre com seu Usuário"
           [class.error]="isFieldInvalid('username')"
         />
         @if (isFieldInvalid('username')) {
@@ -35,7 +38,7 @@
           id="password"
           type="password"
           formControlName="password"
-          placeholder="Digite sua senha"
+          placeholder="Digite sua Senha"
           [class.error]="isFieldInvalid('password')"
         />
         @if (isFieldInvalid('password')) {
@@ -62,14 +65,14 @@
       >
         @if (isLoading()) {
         <span class="loading-spinner"></span>
-        Entrando... } @else { Entrar }
+        Entrando... } @else { LOGIN }
       </button>
     </form>
 
     <div class="auth-footer">
       <p>
         Não tem uma conta?
-        <a routerLink="/auth/register" class="link">Cadastre-se</a>
+        <a routerLink="/auth/register" class="link">Registrar</a>
       </p>
     </div>
   </div>
