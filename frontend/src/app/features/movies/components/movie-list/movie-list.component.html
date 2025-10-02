@@ -5,9 +5,24 @@
         <h1 class="hero-title fade-in">Descubra Filmes Incríveis</h1>
         <p class="hero-subtitle fade-in">
           Explore nossa coleção de filmes populares e encontre sua próxima
-          experiência cinematográfica
+          experiência cinematográfica.
         </p>
+        
+        <div class="search-container">
+          <form (ngSubmit)="onSearchSubmit()">
+            <div class="search-input-wrapper">
+              <input
+                type="text"
+                [(ngModel)]="searchQuery"
+                name="searchQuery"
+                class="search-input"
+                placeholder="Buscar por um filme..."
+              />
+              <div class="search-icon">🔍</div>
+            </div>
+          </form>
         </div>
+      </div>
     </section>
 
     <section class="movies-section">

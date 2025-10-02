@@ -1,6 +1,6 @@
 import { Component, OnInit, signal, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { MovieCardComponent } from "../movie-card/movie-card.component";
 import { LoadingSkeletonComponent } from "../../../../shared/components/loading-skeleton/loading-skeleton.component";
@@ -23,10 +23,12 @@ import { MovieService } from "../../../../core/services/movie.service";
 })
 export class MovieListComponent implements OnInit {
   private movieService = inject(MovieService);
+  private router = inject(Router);
 
   popularMovies = signal<any[]>([]);
   isLoading = signal(false);
   errorMessage = signal("");
+  searchQuery = "";
 
   ngOnInit(): void {
     this.loadPopularMovies();
@@ -35,7 +37,6 @@ export class MovieListComponent implements OnInit {
   loadPopularMovies(): void {
     this.isLoading.set(true);
     this.errorMessage.set("");
-
     this.movieService.getPopularMovies(1).subscribe({
       next: (response: any) => {
         this.popularMovies.set(response.results);
@@ -48,10 +49,18 @@ export class MovieListComponent implements OnInit {
     });
   }
 
+  onSearchSubmit(): void {
+    if (this.searchQuery.trim()) {
+      this.router.navigate(["/movies/search"], {
+        queryParams: { q: this.searchQuery.trim() },
+      });
+    }
+  }
+
   retryLoad(): void {
     this.loadPopularMovies();
   }
-  
+
   onMovieCardVisible(isVisible: boolean, index: number): void {
     if (isVisible) {
       setTimeout(() => {}, index * 50);
