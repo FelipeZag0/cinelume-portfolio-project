@@ -1,175 +1,112 @@
-    .mobile-menu-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0, 0, 0, 0.5);
-      z-index: 998;
-      opacity: 0;
-      visibility: hidden;
-      transition: all var(--transition-normal);
-      backdrop-filter: blur(4px);
-    }
+:host {
+  --menu-background: #000000;
+  --menu-border-color: #333333;
+  --menu-text-color: var(--text-primary);
+  --menu-text-hover: var(--accent-primary);
+  --menu-radius: var(--radius-lg);
+  --menu-padding: var(--spacing-sm);
+  --menu-shadow: var(--shadow-lg);
+}
 
-    .mobile-menu-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-normal), visibility var(--transition-normal);
+  backdrop-filter: blur(4px);
+}
 
-    .mobile-menu {
-      position: fixed;
-      top: 0;
-      right: -300px;
-      width: 300px;
-      height: 100vh;
-      background: var(--bg-card);
-      border-left: 1px solid var(--border-color);
-      z-index: 999;
-      transition: right var(--transition-normal);
-      display: flex;
-      flex-direction: column;
-    }
+.mobile-menu-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
 
-    .mobile-menu.active {
-      right: 0;
-    }
+.mobile-menu {
+  position: fixed;
+  top: 80px;
+  right: var(--spacing-md);
+  width: auto;
+  min-width: 220px;
+  height: auto;
+  background: var(--menu-background);
+  border: 1px solid var(--menu-border-color);
+  border-radius: var(--menu-radius);
+  z-index: 999;
+  transition: all var(--transition-normal);
+  transform: translateY(-20px) scale(0.95);
+  opacity: 0;
+  visibility: hidden;
+  box-shadow: var(--menu-shadow);
+}
 
-    .mobile-menu-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: var(--spacing-lg);
-      border-bottom: 1px solid var(--border-color);
-    }
+.mobile-menu.active {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  visibility: visible;
+}
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: var(--spacing-sm);
-    }
+.mobile-menu-content {
+  display: flex;
+  flex-direction: column;
+  padding: var(--menu-padding);
+}
 
-    .clapperboard {
-      font-size: 1.5rem;
-      animation: clap 3s ease-in-out infinite;
-    }
+.menu-links {
+  display: flex;
+  flex-direction: column;
+}
 
-    @keyframes clap {
+.menu-link,
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  color: var(--menu-text-color);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-titles);
+  font-size: 1rem;
+}
 
-      0%,
-      100% {
-        transform: rotate(0deg);
-      }
+.menu-link:hover,
+.logout-btn:hover {
+  color: var(--menu-text-hover);
+  background-color: var(--bg-secondary);
+}
 
-      10% {
-        transform: rotate(-3deg);
-      }
+.menu-link.active {
+  color: var(--accent-primary);
+}
 
-      20% {
-        transform: rotate(3deg);
-      }
+.menu-footer {
+  margin-top: var(--spacing-xs);
+  padding-top: var(--spacing-xs);
+  border-top: 1px solid var(--menu-border-color);
+}
 
-      30% {
-        transform: rotate(0deg);
-      }
-    }
+.logout-btn {
+  color: var(--text-secondary);
+}
 
-    .logo-text {
-      font-family: var(--font-primary);
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--accent-gold);
-    }
+.logout-btn:hover {
+  color: var(--accent-primary);
+}
 
-    .close-btn {
-      background: none;
-      border: none;
-      color: var(--text-secondary);
-      font-size: 1.5rem;
-      cursor: pointer;
-      padding: var(--spacing-xs);
-      border-radius: var(--radius-sm);
-      transition: all var(--transition-normal);
-    }
-
-    .close-btn:hover {
-      color: var(--text-primary);
-      background: var(--bg-secondary);
-    }
-
-    .mobile-menu-content {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: var(--spacing-lg);
-    }
-
-    .user-info {
-      margin-bottom: var(--spacing-lg);
-      padding: var(--spacing-md);
-      background: var(--bg-secondary);
-      border-radius: var(--radius-md);
-      text-align: center;
-    }
-
-    .username {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .menu-links {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: var(--spacing-sm);
-    }
-
-    .menu-link {
-      display: flex;
-      align-items: center;
-      gap: var(--spacing-sm);
-      padding: var(--spacing-md);
-      color: var(--text-secondary);
-      text-decoration: none;
-      border-radius: var(--radius-md);
-      transition: all var(--transition-normal);
-      font-weight: 500;
-    }
-
-    .menu-link:hover {
-      color: var(--text-primary);
-      background: var(--bg-secondary);
-    }
-
-    .menu-link.active {
-      color: var(--accent-gold);
-      background: rgba(200, 161, 101, 0.1);
-    }
-
-    .menu-footer {
-      margin-top: auto;
-      padding-top: var(--spacing-lg);
-      border-top: 1px solid var(--border-color);
-    }
-
-    .logout-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--spacing-sm);
-      padding: var(--spacing-md);
-      background: none;
-      border: 1px solid var(--border-color);
-      color: var(--text-secondary);
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      transition: all var(--transition-normal);
-      font-weight: 500;
-    }
-
-    .logout-btn:hover {
-      color: var(--error-color);
-      border-color: var(--error-color);
-      background: rgba(229, 9, 20, 0.1);
-    }
+.icon {
+  width: 20px;
+  height: 20px;
+}

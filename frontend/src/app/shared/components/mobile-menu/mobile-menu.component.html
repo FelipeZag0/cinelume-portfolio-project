@@ -5,53 +5,53 @@
 ></div>
 
 <nav class="mobile-menu" [class.active]="isOpen()">
-  <div class="mobile-menu-header">
-    <div class="logo">
-      <div class="clapperboard">🎬</div>
-      <span class="logo-text">CineLume</span>
-    </div>
-    <button (click)="close()" class="close-btn">✕</button>
-  </div>
-
   <div class="mobile-menu-content">
     @if (isAuthenticated()) {
-    <div class="user-info">
-      <span class="username">{{ currentUser()?.username }}</span>
-    </div>
-
     <div class="menu-links">
-      <a
-        routerLink="/movies"
-        routerLinkActive="active"
-        (click)="close()"
-        class="menu-link"
-      >
-        🎬 Filmes
-      </a>
       <a
         routerLink="/lists"
         routerLinkActive="active"
         (click)="close()"
         class="menu-link"
       >
-        📝 Minhas Listas
-      </a>
-      <a routerLink="/lists/create" (click)="close()" class="menu-link">
-        ➕ Nova Lista
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="icon"
+        >
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+        </svg>
+        <span>MINHA LISTA</span>
       </a>
     </div>
 
     <div class="menu-footer">
-      <button (click)="logout()" class="logout-btn">🚪 Sair</button>
-    </div>
-    } @else {
-    <div class="menu-links">
-      <a routerLink="/auth/login" (click)="close()" class="menu-link">
-        🔑 Entrar
-      </a>
-      <a routerLink="/auth/register" (click)="close()" class="menu-link">
-        📝 Cadastrar
-      </a>
+      <button (click)="logout()" class="logout-btn">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="icon"
+        >
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+          <polyline points="10 17 15 12 10 7"></polyline>
+          <line x1="15" y1="12" x2="3" y2="12"></line>
+        </svg>
+        <span>SAIR</span>
+      </button>
     </div>
     }
   </div>

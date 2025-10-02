@@ -100,16 +100,16 @@
 
 .action-buttons {
   display: flex;
-  flex-direction: column;
-  gap: var(--spacing-md);
+  flex-direction: row; 
+  justify-content: center;
+  gap: var(--spacing-md); 
   margin: var(--spacing-lg) auto;
   width: 100%;
-  max-width: 400px;
-  align-items: center;
+  max-width: 500px; 
 }
 
 .btn {
-  width: 100%;
+  width: 240px;
   height: 60px;
   font-size: clamp(1rem, 4vw, 1.5rem);
   font-weight: 700;
@@ -118,6 +118,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  box-sizing: border-box;
 }
 
 .btn-trailer {
@@ -131,6 +132,7 @@
   border: 2px solid var(--accent-red);
   color: var(--text-primary);
 }
+
 
 .meta-section {
   margin-bottom: var(--spacing-lg);
