@@ -13,125 +13,81 @@
       <button (click)="retryLoad()" class="btn btn-primary">
         Tentar Novamente
       </button>
-      <a routerLink="/movies" class="btn btn-secondary"> Voltar aos Filmes </a>
+      <a routerLink="/movies" class="btn btn-secondary">Voltar aos Filmes</a>
     </div>
   </div>
   } @else if (movie()) {
   <div class="movie-detail-content fade-in">
-    <div class="movie-backdrop">
+    <div class="poster-header">
+      <a routerLink="/movies" class="back-arrow">←</a>
       <img
-        [src]="getBackdropUrl(movie()!.backdrop_path)"
+        [src]="getImageUrl(movie()!.poster_path)"
         [alt]="movie()!.title"
-        class="backdrop-image"
-        (error)="onBackdropError($event)"
+        class="poster-image"
+        (error)="onPosterError($event)"
       />
-      <div class="backdrop-overlay"></div>
+      <div class="poster-overlay"></div>
     </div>
 
-    <div class="container">
-      <div class="movie-content">
-        <div class="movie-poster-section">
-          <img
-            [src]="getImageUrl(movie()!.poster_path)"
-            [alt]="movie()!.title"
-            class="detail-poster"
-            (error)="onPosterError($event)"
-          />
-        </div>
+    <div class="info-body">
+      <div class="title-section">
+        <h1 class="movie-title">{{ movie()!.title }}</h1>
+      </div>
 
-        <div class="movie-info-section">
-          <div class="movie-header">
-            <h1 class="movie-title">{{ movie()!.title }}</h1>
-            <div class="movie-meta">
-              @if (movie()!.release_date) {
-              <span class="release-year">{{
-                getYear(movie()!.release_date)
-              }}</span>
-              } @if (movie()!.vote_average) {
-              <div class="rating">
-                <span class="rating-icon">⭐</span>
-                <span class="rating-value">{{
-                  movie()?.vote_average?.toFixed(1)
-                }}</span>
-              </div>
-              }
-            </div>
-          </div>
-
-          <div class="movie-overview">
-            <h3>Sinopse</h3>
-            <p>{{ movie()!.overview || "Sinopse não disponível." }}</p>
-          </div>
-
-          <div class="movie-actions">
-            <div class="add-to-list-container">
-              <button
-                (click)="toggleListDropdown()"
-                class="btn btn-primary action-btn"
-                [disabled]="isAddingToList()"
+      <div class="action-buttons">
+        <button class="btn btn-primary btn-trailer">TRAILER</button>
+        <div class="add-to-list-container">
+          <button
+            (click)="toggleListDropdown()"
+            class="btn btn-secondary btn-save"
+            [disabled]="isAddingToList()"
+          >
+            @if (isAddingToList()) {
+            <span class="loading-spinner"></span>
+            SALVANDO... } @else { SALVAR }
+          </button>
+          @if (showListDropdown()) {
+          <div class="list-dropdown">
+            @if (userLists().length === 0) {
+            <div class="dropdown-empty">
+              <p>Você não tem listas ainda</p>
+              <a routerLink="/lists/create" class="btn btn-secondary btn-small"
+                >Criar Lista</a
               >
-                @if (isAddingToList()) {
-                <span class="loading-spinner"></span>
-                Adicionando... } @else {
-                <span class="btn-icon">➕</span>
-                Adicionar à Lista }
-              </button>
-
-              @if (showListDropdown()) {
-              <div class="list-dropdown">
-                @if (userLists().length === 0) {
-                <div class="dropdown-empty">
-                  <p>Você não tem listas ainda</p>
-                  <a
-                    routerLink="/lists/create"
-                    class="btn btn-secondary btn-small"
-                  >
-                    Criar Lista
-                  </a>
-                </div>
-                } @else {
-                <div class="dropdown-header">
-                  <span>Escolha uma lista:</span>
-                </div>
-                @for (list of userLists(); track list.id) {
-                <button
-                  (click)="addToList(list.id, list.name)"
-                  class="dropdown-item"
-                  [disabled]="isMovieInList(list)"
-                >
-                  <span class="list-name">{{ list.name }}</span>
-                  @if (isMovieInList(list)) {
-                  <span class="already-added">✓ Já adicionado</span>
-                  }
-                </button>
-                }
-                <div class="dropdown-footer">
-                  <a routerLink="/lists/create" class="btn btn-ghost btn-small">
-                    ➕ Nova Lista
-                  </a>
-                </div>
-                }
-              </div>
-              }
             </div>
-
-            <button class="btn btn-secondary action-btn">
-              <span class="btn-icon">❤️</span>
-              Favoritar
+            } @else {
+            <div class="dropdown-header"><span>Escolha uma lista:</span></div>
+            @for (list of userLists(); track list.id) {
+            <button
+              (click)="addToList(list.id, list.name)"
+              class="dropdown-item"
+              [disabled]="isMovieInList(list)"
+            >
+              <span class="list-name">{{ list.name }}</span>
+              @if (isMovieInList(list)) {
+              <span class="already-added">✓ Adicionado</span>
+              }
             </button>
-          </div>
-
-          @if (successMessage()) {
-          <div class="success-message">
-            {{ successMessage() }}
+            }
+            <div class="dropdown-footer">
+              <a routerLink="/lists/create" class="btn btn-ghost btn-small"
+                >➕ Nova Lista</a
+              >
+            </div>
+            }
           </div>
           }
         </div>
       </div>
 
-      <div class="back-section">
-        <a routerLink="/movies" class="back-link"> ← Voltar aos Filmes </a>
+      @if (successMessage()) {
+      <div class="success-message">{{ successMessage() }}</div>
+      }
+
+      <div class="overview-section">
+        <p>{{ movie()!.overview || "Sinopse não disponível." }}</p>
       </div>
+
     </div>
   </div>
   }
