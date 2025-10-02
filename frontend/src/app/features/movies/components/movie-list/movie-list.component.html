@@ -7,7 +7,7 @@
           Explore nossa coleção de filmes populares e encontre sua próxima
           experiência cinematográfica.
         </p>
-        
+
         <div class="search-container">
           <form (ngSubmit)="onSearchSubmit()">
             <div class="search-input-wrapper">
@@ -51,14 +51,9 @@
         <p>Não foi possível carregar os filmes populares no momento.</p>
       </div>
       } @else {
-      <div class="movies-grid stagger-animation">
+      <div class="movies-carousel">
         @for (movie of popularMovies(); track movie.id) {
-        <app-movie-card
-          [movie]="movie"
-          class="movie-card-item"
-          appIntersectionObserver
-          (intersecting)="onMovieCardVisible($event, $index)"
-        ></app-movie-card>
+        <app-movie-card [movie]="movie"></app-movie-card>
         }
       </div>
       }
