@@ -36,48 +36,18 @@
 
       <div class="action-buttons">
         <button class="btn btn-primary btn-trailer">TRAILER</button>
-        <div class="add-to-list-container">
-          <button
-            (click)="toggleListDropdown()"
-            class="btn btn-secondary btn-save"
-            [disabled]="isAddingToList()"
-          >
-            @if (isAddingToList()) {
-            <span class="loading-spinner"></span>
-            SALVANDO... } @else { SALVAR }
-          </button>
-          @if (showListDropdown()) {
-          <div class="list-dropdown">
-            @if (userLists().length === 0) {
-            <div class="dropdown-empty">
-              <p>Você não tem listas ainda</p>
-              <a routerLink="/lists/create" class="btn btn-secondary btn-small"
-                >Criar Lista</a
-              >
-            </div>
-            } @else {
-            <div class="dropdown-header"><span>Escolha uma lista:</span></div>
-            @for (list of userLists(); track list.id) {
-            <button
-              (click)="addToList(list.id, list.name)"
-              class="dropdown-item"
-              [disabled]="isMovieInList(list)"
-            >
-              <span class="list-name">{{ list.name }}</span>
-              @if (isMovieInList(list)) {
-              <span class="already-added">✓ Adicionado</span>
-              }
-            </button>
-            }
-            <div class="dropdown-footer">
-              <a routerLink="/lists/create" class="btn btn-ghost btn-small"
-                >➕ Nova Lista</a
-              >
-            </div>
-            }
-          </div>
+        <button
+          (click)="toggleSaveMovie()"
+          class="btn btn-secondary btn-save"
+          [disabled]="isSaving()"
+          [class.saved]="isMovieSaved()"
+        >
+          @if (isSaving()) {
+          <span class="loading-spinner"></span>
+          } @else {
+          <span>{{ isMovieSaved() ? "✓ SALVO" : "SALVAR" }}</span>
           }
-        </div>
+        </button>
       </div>
 
       @if (successMessage()) {
@@ -87,7 +57,6 @@
       <div class="overview-section">
         <p>{{ movie()!.overview || "Sinopse não disponível." }}</p>
       </div>
-
     </div>
   </div>
   }

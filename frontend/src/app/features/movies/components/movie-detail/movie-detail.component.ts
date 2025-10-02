@@ -3,10 +3,7 @@ import { CommonModule } from "@angular/common";
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { MovieService } from "../../../../core/services/movie.service";
 import { ListService } from "../../../../core/services/list.service";
-import type {
-  TMDbMovieDto,
-  MovieListResponse,
-} from "../../../../core/models/movie.model";
+import type { TMDbMovieDto } from "../../../../core/models/movie.model";
 
 @Component({
   selector: "app-movie-detail",
@@ -19,10 +16,9 @@ export class MovieDetailComponent implements OnInit {
   movie = signal<TMDbMovieDto | null>(null);
   isLoading = signal(false);
   errorMessage = signal("");
-  userLists = signal<MovieListResponse[]>([]);
-  showListDropdown = signal(false);
-  isAddingToList = signal(false);
   successMessage = signal("");
+  isSaving = signal(false);
+  isMovieSaved = signal(false);
   private movieId = 0;
 
   cast = signal<any[]>([
@@ -65,19 +61,9 @@ export class MovieDetailComponent implements OnInit {
       this.movieId = +params["id"];
       if (this.movieId) {
         this.loadMovieDetails();
-        this.loadUserLists();
+        this.checkIfMovieIsSaved();
       } else {
         this.router.navigate(["/movies"]);
-      }
-    });
-
-    document.addEventListener("click", (event) => {
-      const target = event.target as HTMLElement;
-      if (
-        !target.closest(".add-to-list-container") &&
-        !target.closest(".icon-btn")
-      ) {
-        this.showListDropdown.set(false);
       }
     });
   }
@@ -98,56 +84,45 @@ export class MovieDetailComponent implements OnInit {
     });
   }
 
-  loadUserLists(): void {
-    this.listService.getUserLists().subscribe({
-      next: (lists) => {
-        this.userLists.set(lists);
+  checkIfMovieIsSaved(): void {
+    this.listService.getDefaultList().subscribe({
+      next: (list) => {
+        const saved = list.movies.some(
+          (movie) => movie.tmdbId === this.movieId
+        );
+        this.isMovieSaved.set(saved);
       },
-      error: (error) => {
-        console.error("Error loading user lists:", error);
-      },
+      error: () => this.isMovieSaved.set(false),
     });
   }
 
-  toggleListDropdown(): void {
-    this.showListDropdown.set(!this.showListDropdown());
-    this.successMessage.set("");
-  }
-
-  addToList(listId: number, listName: string): void {
+  toggleSaveMovie(): void {
     if (!this.movie()) return;
 
-    this.isAddingToList.set(true);
-    this.showListDropdown.set(false);
+    this.isSaving.set(true);
+    this.successMessage.set("");
 
-    this.listService
-      .addMovieToList(listId, { tmdbId: this.movie()!.id })
-      .subscribe({
-        next: () => {
-          this.isAddingToList.set(false);
-          this.successMessage.set(
-            `Filme adicionado à lista "${listName}" com sucesso!`
-          );
-          this.loadUserLists();
-          setTimeout(() => this.successMessage.set(""), 3000);
-        },
-        error: (error) => {
-          this.isAddingToList.set(false);
-          if (error.status === 409) {
-            this.successMessage.set(`Filme já está na lista "${listName}"`);
-          } else {
-            this.successMessage.set(
-              "Erro ao adicionar filme à lista. Tente novamente."
-            );
-          }
-          setTimeout(() => this.successMessage.set(""), 3000);
-        },
-      });
-  }
+    const action = this.isMovieSaved()
+      ? this.listService.removeMovie(this.movieId)
+      : this.listService.addMovie({ tmdbId: this.movieId });
 
-  isMovieInList(list: MovieListResponse): boolean {
-    if (!this.movie()) return false;
-    return list.movies.some((movie) => movie.tmdbId === this.movie()!.id);
+    action.subscribe({
+      next: () => {
+        this.isSaving.set(false);
+        const wasSaved = this.isMovieSaved();
+        this.isMovieSaved.set(!wasSaved);
+        this.successMessage.set(
+          wasSaved ? "Filme removido da sua lista." : "Filme salvo com sucesso!"
+        );
+        setTimeout(() => this.successMessage.set(""), 3000);
+      },
+      error: (err) => {
+        this.isSaving.set(false);
+        this.successMessage.set("Ocorreu um erro. Tente novamente.");
+        console.error(err);
+        setTimeout(() => this.successMessage.set(""), 3000);
+      },
+    });
   }
 
   retryLoad(): void {

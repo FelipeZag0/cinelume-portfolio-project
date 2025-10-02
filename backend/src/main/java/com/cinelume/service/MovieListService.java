@@ -10,10 +10,10 @@ import com.cinelume.repository.MovieListRepository;
 import com.cinelume.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -24,78 +24,51 @@ public class MovieListService {
     private final ListItemRepository listItemRepository;
     private final UserRepository userRepository;
 
-    @Transactional
-    public MovieList createMovieList(String listName, String username) {
+    private MovieList findOrCreateDefaultList(String username) {
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
-        MovieList movieList = new MovieList();
-        movieList.setName(listName);
-        movieList.setUser(user);
-        return movieListRepository.save(movieList);
+
+        Optional<MovieList> defaultList = movieListRepository.findByUserIdAndName(user.getId(), "Salvos");
+
+        if (defaultList.isPresent()) {
+            return defaultList.get();
+        } else {
+            MovieList newList = new MovieList();
+            newList.setName("Salvos");
+            newList.setUser(user);
+            return movieListRepository.save(newList);
+        }
     }
 
-    public List<MovieListResponse> getListsForUser(String username) {
-        User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
-
-        List<MovieList> movieLists = movieListRepository.findByUserId(user.getId());
-
-        return movieLists.stream().map(list -> {
-            List<ListItem> items = listItemRepository.findByMovieListId(list.getId());
-            List<MovieListResponse.MovieItem> movieItems = items.stream()
-                    .map(item -> new MovieListResponse.MovieItem(item.getMovieTmdbId()))
-                    .collect(Collectors.toList());
-            return new MovieListResponse(list.getId(), list.getName(), movieItems);
-        }).collect(Collectors.toList());
+    public MovieListResponse getDefaultListForUser(String username) {
+        MovieList defaultList = findOrCreateDefaultList(username);
+        List<ListItem> items = listItemRepository.findByMovieListId(defaultList.getId());
+        List<MovieListResponse.MovieItem> movieItems = items.stream()
+                .map(item -> new MovieListResponse.MovieItem(item.getMovieTmdbId()))
+                .collect(Collectors.toList());
+        return new MovieListResponse(defaultList.getId(), defaultList.getName(), movieItems);
     }
 
     @Transactional
-    public void addMovieToList(Long listId, Integer tmdbId, String username) {
-        User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
-        MovieList movieList = movieListRepository.findById(listId)
-                .orElseThrow(() -> new ResourceNotFoundException("Lista não encontrada"));
+    public void addMovieToList(Integer tmdbId, String username) {
+        MovieList defaultList = findOrCreateDefaultList(username);
 
-        System.out.println("User ID: " + user.getId());
-        System.out.println("List User ID: " + movieList.getUser().getId());
-
-        if (!movieList.getUser().getId().equals(user.getId())) {
-            throw new AccessDeniedException("Usuário não tem permissão para modificar esta lista");
+        if (listItemRepository.findByMovieList_IdAndMovieTmdbId(defaultList.getId(), tmdbId).isPresent()) {
+            return;
         }
 
         ListItem newItem = new ListItem();
-        newItem.setMovieList(movieList);
+        newItem.setMovieList(defaultList);
         newItem.setMovieTmdbId(tmdbId);
         listItemRepository.save(newItem);
     }
 
     @Transactional
-    public void removeMovieFromList(Long listId, Integer tmdbId, String username) {
-        User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
-        MovieList movieList = movieListRepository.findById(listId)
-                .orElseThrow(() -> new ResourceNotFoundException("Lista não encontrada"));
-
-        if (!movieList.getUser().getId().equals(user.getId())) {
-            throw new AccessDeniedException("Usuário não tem permissão para modificar esta lista");
-        }
-
-        ListItem itemToRemove = listItemRepository.findByMovieList_IdAndMovieTmdbId(listId, tmdbId)
-                .orElseThrow(() -> new ResourceNotFoundException("Movie not found in list"));
+    public void removeMovieFromList(Integer tmdbId, String username) {
+        MovieList defaultList = findOrCreateDefaultList(username);
+        ListItem itemToRemove = listItemRepository.findByMovieList_IdAndMovieTmdbId(defaultList.getId(), tmdbId)
+                .orElseThrow(() -> new ResourceNotFoundException("Filme não encontrado na lista padrão"));
 
         listItemRepository.delete(itemToRemove);
-    }
-
-    @Transactional
-    public void deleteMovieList(Long listId, String username) {
-        User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
-        MovieList movieList = movieListRepository.findById(listId)
-                .orElseThrow(() -> new ResourceNotFoundException("Lista não encontrada"));
-
-        if (!movieList.getUser().getId().equals(user.getId())) {
-            throw new AccessDeniedException("Usuário não tem permissão para modificar esta lista");
-        }
-        movieListRepository.delete(movieList);
     }
 }

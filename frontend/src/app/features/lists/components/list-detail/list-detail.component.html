@@ -3,50 +3,38 @@
     @if (isLoading()) {
     <div class="loading-detail">
       <div class="loading-spinner"></div>
-      <p>Carregando lista...</p>
+      <p>Carregando sua lista...</p>
     </div>
     } @else if (errorMessage()) {
     <div class="error-detail">
       <div class="error-icon">⚠️</div>
-      <h2>Erro ao carregar lista</h2>
+      <h2>Erro ao carregar a lista</h2>
       <p>{{ errorMessage() }}</p>
       <div class="error-actions">
-        <button (click)="loadListDetails()" class="btn btn-primary">
+        <button (click)="loadDefaultList()" class="btn btn-primary">
           Tentar Novamente
         </button>
-        <a routerLink="/lists" class="btn btn-secondary"> Voltar às Listas </a>
+        <a routerLink="/movies" class="btn btn-secondary"> Voltar </a>
       </div>
     </div>
     } @else if (list()) {
     <div class="list-content fade-in">
-      <!-- List Header -->
       <div class="list-header">
         <div class="header-info">
-          <h1 class="list-title">{{ list()!.name }}</h1>
+          <h1 class="list-title">Filmes Salvos</h1>
           <p class="list-meta">
             {{ movieDetails().length }}
             {{ movieDetails().length === 1 ? "filme" : "filmes" }}
           </p>
         </div>
-        <div class="header-actions">
-          <button
-            (click)="deleteList()"
-            class="btn btn-secondary delete-btn"
-            title="Excluir lista"
-          >
-            🗑️ Excluir Lista
-          </button>
-        </div>
       </div>
 
-      <!-- Movies Grid -->
       @if (movieDetails().length === 0) {
       <div class="empty-list">
         <div class="empty-icon">🎬</div>
-        <h3>Lista vazia</h3>
+        <h3>Sua lista está vazia</h3>
         <p>
-          Esta lista ainda não tem filmes. Explore nosso catálogo e adicione
-          seus favoritos!
+          Explore o catálogo e salve seus filmes favoritos para vê-los aqui!
         </p>
         <a routerLink="/movies" class="btn btn-primary">
           <span class="btn-icon">🔍</span>
@@ -83,13 +71,11 @@
                 </div>
               </div>
             </div>
-
             <div class="movie-info">
               <h3 class="movie-title">{{ movie.title }}</h3>
-              <p class="movie-year" *ngIf="movie.release_date">
-                {{ getYear(movie.release_date) }}
-              </p>
-              @if (movie.vote_average) {
+              @if(movie.release_date){
+              <p class="movie-year">{{ getYear(movie.release_date) }}</p>
+              } @if (movie.vote_average) {
               <div class="movie-rating">
                 ⭐ {{ movie.vote_average.toFixed(1) }}
               </div>
@@ -100,10 +86,8 @@
         </div>
       </div>
       }
-
-      <!-- Back Button -->
       <div class="back-section">
-        <a routerLink="/lists" class="back-link"> ← Voltar às Listas </a>
+        <a routerLink="/movies" class="back-link"> ← Voltar para Home </a>
       </div>
     </div>
     }
