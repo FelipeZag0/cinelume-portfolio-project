@@ -2,8 +2,6 @@ package com.cinelume.controller;
 
 import com.cinelume.AbstractIntegrationTest;
 import com.cinelume.dto.AddMovieRequest;
-import com.cinelume.dto.CreateListRequest;
-import com.cinelume.model.MovieList;
 import com.cinelume.model.User;
 import com.cinelume.repository.MovieListRepository;
 import com.cinelume.repository.UserRepository;
@@ -18,6 +16,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
+import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -51,6 +50,7 @@ public class MovieListControllerTest extends AbstractIntegrationTest {
     @BeforeEach
     void setUp() {
         userRepository.deleteAll();
+        movieListRepository.deleteAll();
 
         user1 = new User();
         user1.setUsername("user1");
@@ -67,55 +67,50 @@ public class MovieListControllerTest extends AbstractIntegrationTest {
     }
 
     @Test
-    void shouldCompleteFullCrudLifecycleForMovieList() throws Exception {
-        CreateListRequest createRequest = new CreateListRequest("Meus Favoritos");
+    void shouldAddAndRemoveMovieFromDefaultList() throws Exception {
+        AddMovieRequest addMovieRequest = new AddMovieRequest(550);
 
-        String responseString = mockMvc.perform(post("/api/lists")
-                        .header("Authorization", "Bearer " + user1Token)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(createRequest)))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.name").value("Meus Favoritos"))
-                .andReturn().getResponse().getContentAsString();
-
-        Integer listId = objectMapper.readTree(responseString).get("id").asInt();
-
-        AddMovieRequest addMovieRequest = new AddMovieRequest(550); // tmdbId de "Clube da Luta"
-
-        mockMvc.perform(post("/api/lists/" + listId + "/movies")
+        // 1. Adicionar filme à lista padrão
+        mockMvc.perform(post("/api/saved-movies")
                         .header("Authorization", "Bearer " + user1Token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(addMovieRequest)))
                 .andExpect(status().isOk());
 
-        mockMvc.perform(get("/api/lists")
+        // 2. Verificar se o filme foi adicionado
+        mockMvc.perform(get("/api/saved-movies")
                         .header("Authorization", "Bearer " + user1Token))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].id").value(listId))
-                .andExpect(jsonPath("$[0].movies[0].tmdbId").value(550));
+                .andExpect(jsonPath("$.name").value("Salvos"))
+                .andExpect(jsonPath("$.movies", hasSize(1)))
+                .andExpect(jsonPath("$.movies[0].tmdbId").value(550));
 
-        mockMvc.perform(delete("/api/lists/" + listId + "/movies/550")
+        // 3. Remover o filme da lista
+        mockMvc.perform(delete("/api/saved-movies/550")
                         .header("Authorization", "Bearer " + user1Token))
                 .andExpect(status().isNoContent());
 
-        mockMvc.perform(delete("/api/lists/" + listId)
+        // 4. Verificar se o filme foi removido
+        mockMvc.perform(get("/api/saved-movies")
                         .header("Authorization", "Bearer " + user1Token))
-                .andExpect(status().isNoContent());
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.movies", hasSize(0)));
     }
 
     @Test
-    void shouldReturnForbiddenWhenTryingToModifyAnotherUsersList() throws Exception {
-        MovieList user1List = new MovieList();
-        user1List.setUser(user1);
-        user1List.setName("Lista do User1");
-        user1List = movieListRepository.save(user1List);
-
+    void shouldReturnNotFoundWhenTryingToRemoveMovieFromAnotherUsersList() throws Exception {
+        // 1. User1 adiciona um filme à sua lista
         AddMovieRequest addMovieRequest = new AddMovieRequest(789);
-
-        mockMvc.perform(post("/api/lists/" + user1List.getId() + "/movies")
-                        .header("Authorization", "Bearer " + user2Token) // Token do user2
+        mockMvc.perform(post("/api/saved-movies")
+                        .header("Authorization", "Bearer " + user1Token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(addMovieRequest)))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isOk());
+
+        // 2. User2 tenta remover o mesmo filme. A API deve retornar 404
+        // pois o filme 789 não está na lista do user2.
+        mockMvc.perform(delete("/api/saved-movies/789")
+                        .header("Authorization", "Bearer " + user2Token))
+                .andExpect(status().isNotFound());
     }
 }
