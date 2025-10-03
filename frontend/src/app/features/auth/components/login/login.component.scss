@@ -4,18 +4,13 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-image: url('/assets/cinema-background.jpg');
-  background-size: cover;
-  background-position: center;
+  background: url('/assets/cinema-background.jpg') center/cover no-repeat;
   position: relative;
 
   &::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     background-color: rgba(0, 0, 0, 0.7);
   }
 }
@@ -26,7 +21,7 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: 2;
-  color: white;
+  color: #fff;
 }
 
 .logo {
@@ -36,7 +31,7 @@
   gap: var(--spacing-sm);
   font-family: var(--font-primary);
   font-size: 3rem;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .logo-lume {
@@ -44,14 +39,14 @@
 }
 
 .auth-card {
-  background-color: rgba(26, 26, 26, 0.8);
+  background-color: rgba(26, 26, 26, 0.85);
   border-radius: var(--radius-lg);
   padding: var(--spacing-2xl);
   width: 100%;
   max-width: 500px;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.2);
   position: relative;
   z-index: 1;
@@ -63,7 +58,7 @@
 }
 
 .login-title {
-  color: white;
+  color: #fff;
   font-family: var(--font-primary);
   font-size: 2.5rem;
   font-weight: 700;
@@ -77,39 +72,40 @@
 .form-group {
   position: relative;
   margin-bottom: var(--spacing-lg);
-}
 
-.form-group label {
-  display: none;
-}
+  label {
+    display: none;
+  }
 
-.form-group input {
-  width: 100%;
-  padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) 40px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: var(--radius-md);
-  color: white;
-  font-size: 1rem;
-  transition: all 0.3s ease;
-}
+  input {
+    width: 100%;
+    padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-md);
+    color: #fff;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
 
-.form-group input:focus {
-  outline: none;
-  border-color: var(--accent-red);
-}
+    &:focus {
+      outline: none;
+      border-color: var(--accent-red);
+      background-color: rgba(255, 255, 255, 0.15);
+    }
 
-.form-group input.error {
-  border-color: var(--error-color);
-}
+    &.error {
+      border-color: var(--error-color);
+    }
+  }
 
-.input-icon {
-  position: absolute;
-  left: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-secondary);
-  font-size: 1.25rem;
+  .input-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 1.25rem;
+  }
 }
 
 .auth-submit {
@@ -118,21 +114,20 @@
   font-size: 1.2rem;
   font-weight: 600;
   background-color: #e50914;
-  color: white;
+  color: #fff;
   border: none;
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: background-color 0.3s ease;
-  gap: var(--spacing-sm);
 
   &:disabled {
     background-color: #a30711;
     cursor: not-allowed;
   }
-}
 
-.auth-submit:hover:not(:disabled) {
-  background-color: #e50914;
+  &:hover:not(:disabled) {
+    background-color: #ff141b;
+  }
 }
 
 .auth-footer {
@@ -145,10 +140,10 @@
   text-decoration: none;
   font-weight: 500;
   transition: color 0.3s ease;
-}
 
-.link:hover {
-  color: #e50914;
+  &:hover {
+    color: #ff141b;
+  }
 }
 
 .error-banner {
