@@ -1,62 +1,167 @@
-<div class="movie-detail-container">
+<div class="movie-detail-container" role="main">
   @if (isLoading()) {
-  <div class="loading-detail">
-    <div class="loading-spinner"></div>
-    <p>Carregando detalhes do filme...</p>
+  <div class="loading-detail" aria-live="polite">
+    <div class="skeleton-poster"></div>
+    <div class="loading-body">
+      <div class="skeleton-title"></div>
+      <div class="skeleton-line"></div>
+      <div class="skeleton-line short"></div>
+    </div>
   </div>
   } @else if (errorMessage()) {
-  <div class="error-detail">
-    <div class="error-icon">⚠️</div>
-    <h2>Erro ao carregar filme</h2>
-    <p>{{ errorMessage() }}</p>
+  <section class="error-detail" role="alert" aria-atomic="true">
+    <div class="error-header">
+      <div class="error-icon" aria-hidden="true">⚠️</div>
+      <h2>Erro ao carregar filme</h2>
+    </div>
+    <p class="error-text">{{ errorMessage() }}</p>
     <div class="error-actions">
-      <button (click)="retryLoad()" class="btn btn-primary">
-        Tentar Novamente
+      <button
+        (click)="retryLoad()"
+        class="btn btn-primary"
+        type="button"
+        [attr.aria-label]="'Tentar novamente'"
+      >
+        Tentar novamente
       </button>
-      <a routerLink="/movies" class="btn btn-secondary">Voltar aos Filmes</a>
+      <a routerLink="/movies" class="btn btn-secondary" role="link"
+        >Voltar aos filmes</a
+      >
     </div>
-  </div>
+  </section>
   } @else if (movie()) {
-  <div class="movie-detail-content fade-in">
-    <div class="poster-header">
-      <a routerLink="/movies" class="back-arrow">←</a>
+  <article class="movie-detail-content fade-in">
+    <header class="poster-header" [class.scrolled]="isScrolled()">
       <img
-        [src]="getImageUrl(movie()!.poster_path)"
-        [alt]="movie()!.title"
         class="poster-image"
+        [src]="getImageUrl(movie()!.poster_path)"
+        [alt]="'Poster do filme ' + movie()!.title"
         (error)="onPosterError($event)"
+        loading="lazy"
       />
-      <div class="poster-overlay"></div>
-    </div>
+      <div class="poster-overlay" aria-hidden="true"></div>
+    </header>
 
     <div class="info-body">
       <div class="title-section">
         <h1 class="movie-title">{{ movie()!.title }}</h1>
+        <div
+          class="meta-row compact"
+          role="list"
+          [attr.aria-label]="'Informações do filme'"
+        >
+          <span class="meta-item" role="listitem">{{
+            getYear(movie()!.release_date)
+          }}</span>
+          <span class="meta-item" role="listitem">{{
+            getRuntimeFormatted(movie()!.runtime)
+          }}</span>
+          <span class="meta-item" role="listitem">{{
+            movie()!.original_language | uppercase
+          }}</span>
+        </div>
       </div>
 
-      <div class="action-buttons">
-        <button class="btn btn-primary btn-trailer">TRAILER</button>
+      <div
+        class="action-buttons"
+        role="group"
+        [attr.aria-label]="'Ações do filme'"
+      >
+        @if (trailerUrl()) {
+        <button
+          (click)="openTrailerModal()"
+          class="btn btn-trailer"
+          type="button"
+          aria-controls="trailer-dialog"
+          [attr.aria-expanded]="isTrailerModalOpen()"
+          tabindex="0"
+        >
+          <span class="btn-icon" aria-hidden="true">▶</span>
+          <span>TRAILER</span>
+        </button>
+        }
+
         <button
           (click)="toggleSaveMovie()"
-          class="btn btn-secondary btn-save"
+          class="btn btn-save"
+          type="button"
           [disabled]="isSaving()"
           [class.saved]="isMovieSaved()"
+          [attr.aria-pressed]="isMovieSaved() ? 'true' : 'false'"
+          [attr.aria-label]="
+            isMovieSaved() ? 'Remover filme da lista' : 'Salvar filme na lista'
+          "
+          tabindex="0"
         >
           @if (isSaving()) {
-          <span class="loading-spinner"></span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span class="sr-only">Salvando...</span>
           } @else {
-          <span>{{ isMovieSaved() ? "✓ SALVO" : "SALVAR" }}</span>
+          <span class="btn-icon" aria-hidden="true">{{
+            isMovieSaved() ? "✓" : "+"
+          }}</span>
+          <span class="btn-label">{{
+            isMovieSaved() ? "SALVO" : "SALVAR"
+          }}</span>
           }
         </button>
       </div>
 
       @if (successMessage()) {
-      <div class="success-message">{{ successMessage() }}</div>
+      <div
+        class="success-message"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {{ successMessage() }}
+      </div>
       }
 
-      <div class="overview-section">
+      <section class="overview-section">
+        <h2 class="section-title">Sinopse</h2>
         <p>{{ movie()!.overview || "Sinopse não disponível." }}</p>
-      </div>
+      </section>
+    </div>
+  </article>
+
+  }
+
+  @if (isTrailerModalOpen() && trailerUrl()) {
+  <div
+    class="trailer-modal-overlay"
+    (click)="closeTrailerModal()"
+    aria-hidden="true"
+  ></div>
+
+  <div
+    id="trailer-dialog"
+    class="trailer-modal"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="'trailer-title'"
+    tabindex="-1"
+  >
+    <button
+      class="close-btn"
+      type="button"
+      (click)="closeTrailerModal()"
+      [attr.aria-label]="'Fechar trailer'"
+      tabindex="0"
+    >
+      ×
+    </button>
+    <div class="trailer-wrapper">
+      <iframe
+        class="trailer-iframe"
+        [src]="trailerUrl()"
+        [title]="'Trailer de ' + movie()!.title"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
     </div>
   </div>
   }
