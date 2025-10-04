@@ -2,6 +2,7 @@ package com.cinelume.service;
 
 import com.cinelume.dto.TMDbMovieDto;
 import com.cinelume.dto.TMDbResponseDto;
+import com.cinelume.dto.TMDbVideosResponseDto;
 import org.springframework.beans.factory.annotation.Value; // Import correto
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -44,5 +45,13 @@ public class TMDbService {
                 .queryParam("language", "pt-BR")
                 .toUriString();
         return restTemplate.getForObject(url, TMDbMovieDto.class);
+    }
+
+    public TMDbVideosResponseDto getMovieVideos(long movieId) {
+        String url = UriComponentsBuilder.fromHttpUrl(TMDB_API_BASE_URL + "/movie/" + movieId + "/videos")
+                .queryParam("api_key", tmdbApiKey)
+                .queryParam("language", "pt-BR")
+                .toUriString();
+        return restTemplate.getForObject(url, TMDbVideosResponseDto.class);
     }
 }
