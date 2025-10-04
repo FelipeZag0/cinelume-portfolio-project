@@ -39,7 +39,6 @@
   box-sizing: border-box;
 }
 
-// Mixins
 @mixin glass-morphism {
   background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(10px);
@@ -47,7 +46,9 @@
 }
 
 @mixin shimmer-animation {
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.04));
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0.02),
+      rgba(255, 255, 255, 0.04));
   background-size: 200% 100%;
   animation: shimmer 1.5s ease-in-out infinite;
 }
@@ -403,7 +404,6 @@
     max-width: 400px;
   }
 
-
   .btn {
     min-height: 52px;
     font-size: 0.85rem;
@@ -415,14 +415,6 @@
   }
 
   .trailer-modal {
-    left: 0;
-    top: 0;
-    transform: none;
-    width: 100vw;
-    height: 100vh;
-    aspect-ratio: auto;
-    border-radius: 0;
-
     .close-btn {
       right: var(--spacing-sm);
       top: var(--spacing-sm);
@@ -586,10 +578,12 @@ button {
 .poster-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(7, 7, 7, 1) 0%, rgba(7, 7, 7, 0.8) 40%, rgba(7, 7, 7, 0) 80%);
+  background: linear-gradient(to top,
+      rgba(7, 7, 7, 1) 0%,
+      rgba(7, 7, 7, 0.8) 40%,
+      rgba(7, 7, 7, 0) 80%);
   pointer-events: none;
 }
-
 
 .back-arrow {
   position: absolute;
@@ -781,42 +775,5 @@ button {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@media (max-width: 600px) {
-  .trailer-modal {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-
-    .trailer-wrapper {
-      width: 100%;
-      max-width: 400px;
-      height: auto;
-      aspect-ratio: 16/9;
-    }
-
-    .trailer-iframe {
-      border-radius: var(--radius-md);
-    }
-
-    .close-btn {
-      right: 10px;
-      top: 10px;
-      min-width: 40px;
-      min-height: 40px;
-    }
-  }
-}
-
-@media (max-width: 380px) {
-  .trailer-modal {
-    padding: 16px;
-
-    .trailer-wrapper {
-      max-width: 100%;
-    }
   }
 }

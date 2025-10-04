@@ -7,16 +7,21 @@ import {
   HostListener,
 } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { ActivatedRoute, Router, RouterLink, type Params } from "@angular/router";
+import {
+  ActivatedRoute,
+  Router,
+  RouterLink,
+  type Params,
+} from "@angular/router";
 import { DomSanitizer, type SafeResourceUrl } from "@angular/platform-browser";
 import { Subject, takeUntil } from "rxjs";
 import { MovieService } from "../../../../core/services/movie.service";
 import { ListService } from "../../../../core/services/list.service";
-import type { 
-  TMDbMovieDto, 
-  TMDbVideosResponse, 
+import type {
+  TMDbMovieDto,
+  TMDbVideosResponse,
   TMDbVideo,
-  MovieListResponse 
+  MovieListResponse,
 } from "../../../../core/models/movie.model";
 
 @Component({
@@ -37,7 +42,6 @@ export class MovieDetailComponent implements OnInit, OnDestroy {
   trailerUrl = signal<SafeResourceUrl | null>(null);
   isTrailerModalOpen = signal(false);
 
-  // Novo: controle de scroll para header sticky
   isScrolled = signal(false);
 
   private movieId = 0;
@@ -52,13 +56,11 @@ export class MovieDetailComponent implements OnInit, OnDestroy {
     private listService: ListService
   ) {}
 
-  // Detecta scroll para efeitos visuais
   @HostListener("window:scroll", ["$event"])
   onWindowScroll(): void {
     this.isScrolled.set(window.scrollY > 50);
   }
 
-  // Fecha modal com tecla ESC
   @HostListener("document:keydown.escape", ["$event"])
   onEscapeKey(event: KeyboardEvent): void {
     if (this.isTrailerModalOpen()) {
@@ -83,16 +85,11 @@ export class MovieDetailComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    // Limpa timeout ao destruir componente
     if (this.successTimeout) {
       clearTimeout(this.successTimeout);
     }
-    
-    // Cancela todas as subscrições
     this.destroy$.next();
     this.destroy$.complete();
-    
-    // Restaura scroll do body caso modal esteja aberto
     document.body.style.overflow = "";
   }
 
@@ -123,7 +120,8 @@ export class MovieDetailComponent implements OnInit, OnDestroy {
               video.official
           ) ||
           response.results.find(
-            (video: TMDbVideo) => video.site === "YouTube" && video.type === "Trailer"
+            (video: TMDbVideo) =>
+              video.site === "YouTube" && video.type === "Trailer"
           );
 
         if (officialTrailer) {
@@ -142,12 +140,9 @@ export class MovieDetailComponent implements OnInit, OnDestroy {
   openTrailerModal(): void {
     if (this.trailerUrl()) {
       this.isTrailerModalOpen.set(true);
-      // Previne scroll do body quando modal está aberto
       document.body.style.overflow = "hidden";
-      
-      // Move foco para o modal após abrir
       setTimeout(() => {
-        const modal = document.getElementById('trailer-dialog');
+        const modal = document.getElementById("trailer-dialog");
         if (modal) {
           modal.focus();
         }
@@ -157,7 +152,6 @@ export class MovieDetailComponent implements OnInit, OnDestroy {
 
   closeTrailerModal(): void {
     this.isTrailerModalOpen.set(false);
-    // Restaura scroll do body
     document.body.style.overflow = "";
   }
 
@@ -179,7 +173,6 @@ export class MovieDetailComponent implements OnInit, OnDestroy {
     this.isSaving.set(true);
     this.successMessage.set("");
 
-    // Limpa timeout anterior se existir
     if (this.successTimeout) {
       clearTimeout(this.successTimeout);
     }
@@ -197,7 +190,6 @@ export class MovieDetailComponent implements OnInit, OnDestroy {
           wasSaved ? "Filme removido da sua lista." : "Filme salvo com sucesso!"
         );
 
-        // Feedback tátil em dispositivos móveis
         if ("vibrate" in navigator) {
           navigator.vibrate(50);
         }

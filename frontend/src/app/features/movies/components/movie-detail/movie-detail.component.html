@@ -125,9 +125,7 @@
     </div>
   </article>
 
-  }
-
-  @if (isTrailerModalOpen() && trailerUrl()) {
+  } @if (isTrailerModalOpen() && trailerUrl()) {
   <div
     class="trailer-modal-overlay"
     (click)="closeTrailerModal()"
