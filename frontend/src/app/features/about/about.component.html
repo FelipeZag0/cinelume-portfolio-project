@@ -1,23 +1,99 @@
-<div class="about-container container">
-  <h1 class="page-title">Sobre o CineLume</h1>
-  <p class="page-description">
-    CineLume é uma aplicação web moderna para descoberta e organização de
-    filmes, projetada para ajudar você a encontrar o filme perfeito para cada
-    ocasião e manter suas listas de "para assistir" sempre organizadas.
-  </p>
+<main class="about-container">
+  <section id="about-project" class="about-section">
+    <h1 class="about-section__title">CineLume: Do Código à Produção</h1>
+    <p class="about-section__description">
+      CineLume é uma aplicação web full-stack para descoberta e organização de
+      filmes. Mais do que um projeto de portfólio, ele foi desenvolvido como
+      uma demonstração prática do ciclo de vida completo de desenvolvimento de
+      software, desde a arquitetura de uma API robusta até sua implantação
+      automatizada em um ambiente de nuvem.
+    </p>
+    <p class="about-section__description">
+      O núcleo da aplicação é uma API RESTful construída com Java 17 e Spring
+      Boot 3. A solução inclui um sistema de autenticação seguro com Spring
+      Security e JWT, persistência de dados em PostgreSQL com Spring Data JPA,
+      e uma camada de serviço com testes unitários para garantir a qualidade da
+      lógica de negócio. O projeto adota práticas DevOps modernas, incluindo a
+      containerização do ambiente com Docker e um pipeline de CI/CD com GitHub
+      Actions para automação de build e testes a cada commit.
+    </p>
+    <p class="about-section__description">
+      O resultado é uma aplicação 100% funcional e implantada em um ambiente
+      público.
+    </p>
+    <div class="about-section__actions">
+      <a
+        href="https://cinelume-portfolio-project.vercel.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--primary"
+        role="button"
+        aria-label="Ver a aplicação CineLume ao vivo"
+      >
+        ↗️ Ver a Aplicação Ao Vivo
+      </a>
+      <a
+        href="https://github.com/FelipeZag0/cinelume-portfolio-project"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--secondary"
+        role="button"
+        aria-label="Explorar o código do projeto CineLume no GitHub"
+      >
+        &lt;/&gt; Explorar o Código no GitHub
+      </a>
+    </div>
+  </section>
 
-  <div class="tech-stack">
-    <h2>Stack Tecnológica</h2>
-    <ul>
-      <li><strong>Frontend:</strong> Angular 17, TypeScript, SCSS</li>
-
-      <li><strong>Backend:</strong> Java 17, Spring Boot 3, Spring Security</li>
-
-      <li><strong>Banco de Dados:</strong> PostgreSQL</li>
-
-      <li><strong>Infraestrutura:</strong> Docker, Vercel, Render, Aiven</li>
-
-      <li><strong>CI/CD:</strong> GitHub Actions</li>
-    </ul>
-  </div>
-</div>
+  <section id="contact" class="contact-card">
+    <img
+      src="../../../assets/profile.jpg"
+      alt="Foto profissional de Felipe Zago"
+      class="contact-card__photo"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="contact-card__info">
+      <h2 class="contact-card__name">Felipe Zago</h2>
+      <p class="contact-card__title">
+        Software Developer | Java | Spring Boot | Angular | PostgreSQL | Docker
+      </p>
+      <div class="contact-card__actions">
+        <a
+          href="../../../assets/resume.pdf"
+          download="CV - Felipe_Zago.pdf"
+          class="contact-btn"
+          aria-label="Baixar meu currículo em PDF"
+          data-action="download-resume"
+        >
+          Baixar Currículo
+        </a>
+        <a
+          href="https://www.linkedin.com/in/felipezago/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-btn"
+          aria-label="Acessar meu perfil no LinkedIn"
+        >
+          LinkedIn
+        </a>
+        <a
+          href="https://github.com/FelipeZago"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-btn"
+          aria-label="Acessar meu perfil no GitHub"
+        >
+          GitHub
+        </a>
+        <a
+          href="mailto:felipezagodev@gmail.com"
+          class="contact-btn"
+          aria-label="Enviar um e-mail para mim"
+        >
+          E-mail
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
