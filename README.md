@@ -1,8 +1,6 @@
 # CineLume
 
 [![Deploy](https://img.shields.io/badge/Acessar%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://cinelume-portfolio-project.vercel.app/)
-[![Build Status](https://img.shields.io/github/actions/workflow/status/FelipeZag0/cinelume-portfolio-project/build.yml?branch=develop&style=for-the-badge&logo=github)](https://github.com/FelipeZag0/cinelume-portfolio-project/actions/workflows/build.yml)
-[![License](https://img.shields.io/github/license/FelipeZag0/cinelume-portfolio-project?style=for-the-badge)](./LICENSE)
 
 CineLume é uma aplicação Fullstack para descoberta e organização de filmes. Encontre títulos, assista trailers, salve em listas personalizadas e gerencie tudo com uma experiência fluida e responsiva.
 
