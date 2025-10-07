@@ -1,42 +1,162 @@
-:host {
-  // Variáveis de Design para o componente
-  --bg-primary: #121212;
-  --bg-elevated: #1e1e1e;
-  --border-color: rgba(255, 255, 255, 0.15);
-  --text-primary: #ffffff;
-  --text-secondary: #b3b3b3;
-  --accent-primary: #4a90e2;
-  --accent-secondary: #3a75b8;
-
-  --spacing-md: 16px;
-  --spacing-lg: 24px;
-  --spacing-xl: 32px;
-  --spacing-2xl: 48px;
-
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-
-  --font-sans: "Roboto", sans-serif;
-  --font-display: "Montserrat", sans-serif;
-
-  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-  // Breakpoints
-  --breakpoint-lg: 1024px;
-}
-
+// Mobile-first approach with enhanced visual design
 .about-container {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-2xl);
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: var(--spacing-xl);
-  animation: fadeIn 0.8s var(--transition-normal);
+  min-height: calc(100vh - 80px);
+  padding: var(--spacing-xl) var(--spacing-lg);
+  animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Seção "Sobre o Projeto"
+.about-section {
+  margin-bottom: var(--spacing-3xl);
+  animation: slideInFromTop 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideInFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-section__title {
+  font-family: var(--font-titles);
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-2xl) 0;
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #FFFFFF 0%, #E5E5E5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  padding-bottom: var(--spacing-lg);
+}
+
+.about-section__title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-primary), transparent);
+  border-radius: var(--radius-sm);
+}
+
+.about-section__description {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xl);
+  background: var(--bg-elevated);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-xl);
+  border: 1.5px solid var(--border-color);
+  transition: all var(--transition-normal);
+}
+
+.about-section__description:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.about-section__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-2xl);
+}
+
+// Estilos dos botões principais
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg) var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all var(--transition-normal);
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.btn:hover::before {
+  opacity: 1;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--accent-primary), #B20710);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background: linear-gradient(135deg, var(--accent-primary-hover), #C9080F);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.btn--secondary:hover,
+.btn--secondary:focus-visible {
+  background: var(--bg-elevated);
+  border-color: var(--accent-primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+// Cartão de Contato
+.contact-card {
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInGrid 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s backwards;
+}
+
+@keyframes fadeInGrid {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -47,139 +167,204 @@
   }
 }
 
-// Layout responsivo
-@media (min-width: --breakpoint-lg) {
-  .about-container {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    align-items: start;
-    padding: var(--spacing-2xl);
-  }
+.contact-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(229, 9, 20, 0.05) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity var(--transition-slow);
 }
 
-// Seção "Sobre o Projeto"
-.about-section {
-  h1 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(2rem, 5vw, 2.5rem);
-    color: var(--text-primary);
-    margin-bottom: var(--spacing-lg);
-    line-height: 1.2;
-  }
-
-  &__description {
-    font-family: var(--font-sans);
-    font-size: 1.1rem;
-    line-height: 1.7;
-    color: var(--text-secondary);
-    margin-bottom: var(--spacing-md);
-  }
-
-  &__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-md);
-    margin-top: var(--spacing-xl);
-  }
+.contact-card:hover::before {
+  opacity: 1;
 }
 
-// Estilos dos botões principais
-.btn {
-  display: inline-block;
-  padding: 12px 24px;
-  border-radius: var(--radius-md);
-  text-decoration: none;
-  font-family: var(--font-sans);
-  font-weight: 600;
+.contact-card__photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto var(--spacing-xl);
+  border: 4px solid var(--accent-primary);
+  box-shadow: 0 0 30px rgba(229, 9, 20, 0.3);
   transition: all var(--transition-normal);
-  border: 1.5px solid transparent;
-
-  &--primary {
-    background-color: var(--accent-primary);
-    color: var(--text-primary);
-
-    &:hover,
-    &:focus-visible {
-      background-color: var(--accent-secondary);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 15px rgba(74, 144, 226, 0.2);
-    }
-  }
-
-  &--secondary {
-    background-color: transparent;
-    color: var(--text-primary);
-    border-color: var(--border-color);
-
-    &:hover,
-    &:focus-visible {
-      background-color: var(--bg-elevated);
-      border-color: var(--accent-primary);
-    }
-  }
 }
 
-// Cartão de Contato
-.contact-card {
-  background-color: var(--bg-elevated);
-  border: 1.5px solid var(--border-color);
-  border-radius: var(--radius-xl);
-  padding: var(--spacing-xl);
-  text-align: center;
+.contact-card:hover .contact-card__photo {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(229, 9, 20, 0.5);
+}
 
-  &__photo {
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin: 0 auto var(--spacing-lg);
-    border: 3px solid var(--accent-primary);
-    box-shadow: 0 0 20px rgba(74, 144, 226, 0.25);
-  }
+.contact-card__name {
+  font-family: var(--font-titles);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-sm) 0;
+  letter-spacing: -0.02em;
+}
 
-  &__name {
-    font-family: var(--font-display);
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin: 0;
-  }
+.contact-card__title {
+  color: var(--text-secondary);
+  margin: 0 0 var(--spacing-2xl) 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  font-weight: 500;
+  padding: 0 var(--spacing-md);
+}
 
-  &__title {
-    font-family: var(--font-sans);
-    color: var(--text-secondary);
-    margin-top: 8px;
-    margin-bottom: var(--spacing-xl);
-    font-size: 0.95rem;
-    line-height: 1.5;
-  }
-
-  &__actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-md);
-  }
+.contact-card__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
 }
 
 .contact-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
-  background-color: rgba(255, 255, 255, 0.05);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.05);
   border: 1.5px solid var(--border-color);
   color: var(--text-secondary);
   text-decoration: none;
-  font-family: var(--font-sans);
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 0.9375rem;
   border-radius: var(--radius-md);
   transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
 
-  &:hover,
-  &:focus-visible {
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    border-color: var(--accent-primary);
+.contact-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--accent-primary), transparent);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.contact-btn:hover::after,
+.contact-btn:focus-visible::after {
+  opacity: 0.1;
+}
+
+.contact-btn:hover,
+.contact-btn:focus-visible {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border-color: var(--accent-primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+// Tablet breakpoint (768px+)
+@media (min-width: 768px) {
+  .about-container {
+    padding: var(--spacing-2xl) var(--spacing-xl);
+  }
+
+  .about-section__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .contact-card {
+    padding: var(--spacing-3xl) var(--spacing-2xl);
+  }
+
+  .contact-card__photo {
+    width: 160px;
+    height: 160px;
+  }
+
+  .contact-card__actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// Desktop breakpoint (1024px+)
+@media (min-width: 1024px) {
+  .about-container {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    gap: var(--spacing-3xl);
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-3xl);
+    align-items: start;
+  }
+
+  .about-section {
+    margin-bottom: 0;
+  }
+
+  .about-section__title {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+  }
+
+  .about-section__description {
+    font-size: 1.125rem;
+    padding: var(--spacing-2xl);
+  }
+
+  .contact-card {
+    position: sticky;
+    top: var(--spacing-2xl);
+  }
+
+  .contact-card__actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+// Large desktop breakpoint (1440px+)
+@media (min-width: 1440px) {
+  .about-container {
+    max-width: 1600px;
+    padding: var(--spacing-3xl) var(--spacing-2xl);
+  }
+
+  .about-section__description {
+    font-size: 1.1875rem;
+    line-height: 1.9;
+  }
+
+  .contact-card__photo {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+// Accessibility improvements
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .about-section__description,
+  .contact-card {
+    border-width: 2px;
+  }
+
+  .btn {
+    border-width: 3px;
   }
 }
