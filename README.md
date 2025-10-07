@@ -50,7 +50,7 @@ Este projeto foi construído como um portfólio técnico, demonstrando uma stack
 
 1.  **Clone o repositório:**
     ```bash
-    git clone [https://github.com/FelipeZag0/cinelume-portfolio-project.git](https://github.com/FelipeZag0/cinelume-portfolio-project.git)
+    git clone https://github.com/FelipeZag0/cinelume-portfolio-project.git
     cd cinelume-portfolio-project
     ```
 
