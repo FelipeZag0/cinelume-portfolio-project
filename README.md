@@ -184,7 +184,7 @@ curl -i http://localhost:8080/actuator/health || true
 
 ---
 
-## Screenshots (opcional)
+## Screenshots
 
 | Login | Home | Detalhes | Listas | Trailer |
 | --- | --- | --- | --- | --- |
