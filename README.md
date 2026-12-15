@@ -29,7 +29,7 @@ Construído como projeto de portfólio para demonstrar arquitetura limpa, APIs s
 - App em produção: `https://cinelume-portfolio-project.vercel.app/`
 - Backend padrão em desenvolvimento: `http://localhost:8080`
 
-Sugestão: adicione GIFs ou imagens curtas do fluxo principal (login, busca, detalhes, criar lista) na pasta `.github/assets/` e referencie-os abaixo.
+Capturas de tela na seção [Screenshots](#screenshots).
 
 ## Funcionalidades
 
@@ -54,7 +54,7 @@ Sugestão: adicione GIFs ou imagens curtas do fluxo principal (login, busca, det
 ## Estrutura do Projeto
 
 ```text
-/home/felipe/cinelume-portfolio-project
+cinelume-portfolio-project
 ├── backend
 │  ├── Dockerfile
 │  ├── pom.xml
@@ -82,7 +82,8 @@ Principais portas:
 ### Variáveis de Ambiente
 
 Necessárias para o backend:
-- `JWT_SECRET`: chave longa e segura para assinar tokens
+- `JWT_SECRET`: chave longa e segura para assinar tokens (obrigatória: sem ela o backend não sobe)
+- `JWT_EXPIRATION_MS`: validade do token em milissegundos (opcional, padrão 24 h)
 - `TMDB_API_KEY`: chave da API do TMDb
 - `SPRING_DATASOURCE_PASSWORD`: senha do Postgres (via `POSTGRES_PASSWORD` no Compose)
 
